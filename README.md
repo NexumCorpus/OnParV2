@@ -15,7 +15,7 @@ A cook can see how many portions are on hand and which ingredient runs out first
 
 **You have enough basil for ten pizzas. What should you order?**
 
-[Download the offline demo](https://github.com/NexumCorpus/OnParV2/releases/download/demo-1/onpar-demo.html)
+[Download the offline demo](https://github.com/NexumCorpus/OnParV2/releases/download/demo-2/onpar-demo.html)
 and open it in a browser. The whole [demo](demo/onpar-demo.html) fits in one
 file. It uses a fictional restaurant and sends nothing to a supplier.
 

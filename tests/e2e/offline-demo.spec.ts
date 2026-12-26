@@ -287,10 +287,12 @@ test('keyboard navigation reaches all eight views without horizontal clipping', 
     await expect(tab).toHaveAttribute('aria-selected', 'true')
     await expect(page.getByRole('tabpanel')).toHaveCount(1)
     const overflow = await page.evaluate(() => {
-      const tables = document.querySelectorAll('section:not([hidden]) .tbl-wrap')
-      return [document.documentElement, ...tables].some(el => el.scrollWidth > el.clientWidth + 1)
+      const sections = document.querySelectorAll('section:not([hidden]) :is(.tbl-wrap, #kpiRow, #kpiRow strong)')
+      return [document.documentElement, ...sections]
+        .filter(el => el.scrollWidth > el.clientWidth + 1)
+        .map(el => [el.tagName, el.id || el.className, el.clientWidth, el.scrollWidth])
     })
-    expect(overflow).toBe(false)
+    expect(overflow, await tab.innerText()).toEqual([])
     await tab.press('ArrowRight')
   }
   await expect(tabs.first()).toBeFocused()

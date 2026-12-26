@@ -326,7 +326,7 @@
   .roi-field { margin-bottom: 14px; }
   .roi-field label { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); font-weight: 600; margin-bottom: 6px; }
   .roi-field label output { color: var(--ink); font-variant-numeric: tabular-nums; }
-  .roi-field input[type="range"] { width: 100%; accent-color: var(--brand); }
+  .roi-field input[type="range"] { width: 100%; margin-inline: 0; accent-color: var(--brand); }
   .roi-field input[type="number"] {
     width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
     background: var(--card); color: var(--ink); font: inherit; font-variant-numeric: tabular-nums;
@@ -374,7 +374,8 @@
     .sheet :is(td, th) { padding: 5px 4px; }
     #kpiRow { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 14px; }
     #kpiRow > div:nth-child(odd) { border: 0; padding: 0 0 0 8px; }
-    #kpiRow > div:nth-child(even) { padding-right: 0; }
+    #kpiRow > div:nth-child(even) { padding: 0 0 0 12px; }
+    #kpiRow strong { font-size: clamp(19px, 5.9vw, 26px); overflow-wrap: anywhere; }
     .po { padding: 16px; }
     .po-head { gap: 6px 10px; }
     .po-head h3 { font-size: 17px; }
