@@ -14,6 +14,9 @@ export default defineConfig({
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'mobile', use: { ...devices['Pixel 5'] } },
-    { name: 'narrow', use: { viewport: { width: 320, height: 640 }, colorScheme: 'dark', reducedMotion: 'reduce' } },
+    { name: 'narrow', use: {
+      viewport: { width: 320, height: 640 },
+      colorScheme: 'dark', contextOptions: { reducedMotion: 'reduce' },
+    } },
   ],
 })
