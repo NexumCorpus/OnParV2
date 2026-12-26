@@ -1,23 +1,15 @@
-<div align="center">
-  <img src="./nexum-hero.svg" alt="OnPar — restaurant inventory without spreadsheet drift" width="100%" />
+# OnPar
 
-  <p><strong>Know what is on hand, what it costs, what is being wasted, and what to order next.</strong></p>
-
-  <p><a href="#tonights-service">Try tonight’s service</a> · <a href="#product-surface">Inside the app</a> · <a href="#local-setup">Local setup</a> · <a href="#verification">Verification</a> · <a href="https://github.com/NexumCorpus">Nexum Corpus</a></p>
-</div>
-
----
-
-OnPar connects purchasing to the prep sheet in an independent restaurant.
-A cook can see how many portions are on hand and which ingredient runs out first.
+OnPar shows how many portions you can make from the stock on hand and
+which ingredient runs out first. The prep sheet changes when you receive a delivery.
 
 ## Tonight’s service
 
-**You have enough basil for ten pizzas. What should you order?**
+You have enough basil for ten pizzas. What should you order?
 
 [Download the offline demo](https://github.com/NexumCorpus/OnParV2/releases/download/demo-2/onpar-demo.html)
-and open it in a browser. The whole [demo](demo/onpar-demo.html) fits in one
-file. It uses a fictional restaurant and sends nothing to a supplier.
+and open it in a browser. The stock is fictional. It can’t send a real order.
+You can also [read the test](tests/e2e/offline-demo.spec.ts).
 
 Choose **Review produce order** and change the basket at Fresh Farms Direct.
 
