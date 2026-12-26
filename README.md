@@ -4,7 +4,7 @@ There’s enough basil for ten pizzas. Then somebody orders twelve plates of sal
 
 ## Tonight’s service
 
-[Download the kitchen demo](https://github.com/NexumCorpus/OnParV2/releases/download/demo-3/onpar-demo.html) and open it in a browser. The restaurant is fictional. Nothing goes to a supplier.
+[Try the kitchen](https://nexumcorpus.github.io/OnParV2/) or [save an offline copy](https://github.com/NexumCorpus/OnParV2/releases/download/demo-3/onpar-demo.html). The restaurant is fictional. Nothing goes to a supplier.
 
 Try moving pizza to the top of the dinner plan. How many people can you feed now?
 [Read the test](tests/e2e/offline-demo.spec.ts#L305) or open **See the ingredient split** to check the math.
