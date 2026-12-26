@@ -432,6 +432,60 @@
     :root { --header-space: 8px; }
   }
 
+
+  /* Shared stock, counted in the order the cook sets */
+  .meal { margin:16px 0 0; padding:clamp(16px,2.2vw,26px); }
+  .meal h2 { font:400 clamp(23px,2.2vw,30px)/1.16 Georgia,serif; letter-spacing:-.03em; margin:0; }
+  .meal p { margin:6px 0; font-size:14px; color:var(--ink-2); }
+  .meal-columns { display:grid; grid-template-columns:1.2fr 1fr; gap:clamp(22px,3vw,44px); }
+  .meal-columns > * { min-width:0; }
+  .dish-list { display:grid; gap:10px; padding:10px 0; }
+  .dish-row,.dish-head { display:grid; grid-template-columns:minmax(0,1fr) 68px 36px 36px; gap:6px; align-items:center; }
+  .dish-name { display:flex; gap:9px; align-items:center; font-size:14px; font-weight:600; overflow-wrap:anywhere; }
+  .dish-name i { font:13px ui-monospace,monospace; color:var(--muted); }
+  .dish-name span { display:block; }
+  .dish-name small { display:block; color:var(--ink-2); font-size:12.5px; font-weight:400; margin-top:2px; }
+  .meal input,.meal select,.dish-row button { color:var(--ink); background:var(--card); border:1px solid var(--line);
+    font:inherit; min-width:0; width:100%; border-radius:7px; height:38px; padding:3px 7px; }
+  .meal input { font-variant-numeric:tabular-nums; }
+  .meal input[aria-invalid=true] { border-color:var(--crit); }
+  .meal select { max-width:260px; font-size:14px; }
+  .dish-row button { font-size:17px; font-weight:600; }
+  .dish-row button:enabled:hover { border-color:var(--brand); color:var(--brand); }
+  .dish-row button:disabled { opacity:.37; cursor:default; }
+  .service-out { background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:18px; }
+  .service-out .eyebrow { color:var(--ink-2); }
+  .service-out strong { display:block; font-size:26px; font-variant-numeric:tabular-nums; margin:2px 0; }
+  .service-out .runout { color:var(--warn); font-weight:600; }
+  .service-out .ready { color:var(--brand-strong); font-weight:600; }
+  .meal-stack { background:var(--line); height:9px; margin:6px 0 10px; border-radius:6px; overflow:hidden; }
+  .meal-stack b { display:block; height:100%; background:var(--mark); }
+  #mixLater { margin-top:13px; border-top:1px solid var(--line); padding-top:10px; }
+  #mixLater strong { font-size:19px; }
+  .meal summary { font-weight:600; color:var(--brand-ink); cursor:pointer; font-size:14px; padding-top:12px; }
+  .meal details { border-top:1px solid var(--line); margin-top:18px; }
+  #splitItems { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:12px 22px; padding-top:8px; }
+  #splitItems>div { padding:7px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  #splitItems p { font-size:13px; margin:3px 0; }
+  #splitItems .missing { color:var(--warn); }
+  #mixLine { font-size:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    margin:-6px 0 20px; color:#d7e7da; }
+  #mixLine b { display:block; color:#f3f3df; font-size:17px; }
+  #mixLine button { color:#caee9d; background:none; border:1px solid #527864; font-size:14px; border-radius:7px; padding:8px 12px; }
+  #mixLine button:focus-visible { outline-color:#fff; }
+  @media(max-width:810px){
+    .meal-columns {grid-template-columns:1fr; gap:15px}
+    .service-out {padding:14px}
+    #mixLine button {width:100%}
+  }
+  @media(max-width:490px){
+    .dish-row {grid-template-columns:minmax(0,1fr) 60px 32px 32px; gap:4px}
+    .dish-name {gap:5px; font-size:13.5px}
+    .dish-name i {display:none}
+    .dish-name small {font-size:12px}
+    .meal input {padding:3px 5px}
+    .meal h2 {font-size:23px}
+  }
 </style>
 </head>
 <body>
@@ -476,7 +530,7 @@
           <use href="#basil-leaf" transform="translate(121 177) rotate(73) scale(.87)"/>
           <use href="#basil-leaf" transform="translate(73 209) rotate(-67) scale(.71)"/>
         </svg>
-        <div class="eyebrow">Harvest &amp; Rye &nbsp;/&nbsp; Available tonight</div>
+        <div class="eyebrow">Harvest &amp; Rye &nbsp;/&nbsp; Pizza only</div>
         <h2 id="pizzaCount"></h2>
         <p id="pizzaNote"></p>
         <div id="pizzaActions"></div>
@@ -489,6 +543,25 @@
         </table>
       </div>
     </div>
+    <section class="card meal" id="meal" aria-labelledby="mixHeading">
+      <div class="meal-columns">
+        <div>
+          <h2 id="mixHeading" tabindex="-1">Can we cover tonight’s orders?</h2>
+          <p>Enter servings. The top dish gets first pick of shared ingredients. Move another up to give it priority.</p>
+          <div id="mixRows" class="dish-list"></div>
+          <select id="mixAdd" aria-label="Add a dish"></select>
+        </div>
+        <div class="service-out" role="status">
+          <div id="mixNow"></div>
+          <div id="mixLater" hidden></div>
+        </div>
+      </div>
+      <details id="math">
+        <summary>See the ingredient split</summary>
+        <p>For the full order, using regular recipes. Planning leaves stock alone. The salmon special has its own daily cap.</p>
+        <div id="splitItems"></div>
+      </details>
+    </section>
     <div class="grid kpis" id="kpiRow"></div>
     <div class="grid two-col" style="margin-bottom:14px">
       <div class="card">
@@ -666,6 +739,7 @@
         <div class="clock" id="kClock"></div>
       </div>
       <div id="kPizza"></div>
+      <div id="mixLine"><div id="mixStatus"></div><button id="showMix">Edit dinner plan</button></div>
       <div class="k-cols">
         <div>
           <h3 style="margin-bottom:10px">⏱ Use first</h3>
@@ -775,6 +849,101 @@ function changeCount(item, delta) {
 }
 
 // Whole servings from a single dish. Integer hundredths keep 0.6 / 0.2 at 3.
+// Rows are in service priority order. A preview never changes current stock.
+// Units omitted by native OnPar tuples and PO lines inherit the item's unit.
+function servicePlan(items, plan, delivery = []) {
+  function check(valid, message) {
+    if (!valid) throw new RangeError(message);
+  }
+  function safe(n) {
+    check(Number.isSafeInteger(n), 'Quantity is too large to calculate reliably.');
+    return n;
+  }
+  function hundredths(value, label, positive = false) {
+    check(Number.isFinite(value) && value >= 0, 'Check the quantity for ' + label + '.');
+    const n = safe(Math.round(value * 100));
+    check(!positive || n > 0, 'Enter at least 0.01 for ' + label + '.');
+    return n;
+  }
+  try {
+    check(Array.isArray(items) && Array.isArray(plan) && Array.isArray(delivery),
+      'Check inventory, dishes and delivery lines.');
+    const stock = new Map();
+    for (const item of items) {
+      check(Number.isSafeInteger(item?.id) && !stock.has(item.id), 'Missing or duplicate stock ID.');
+      check(typeof item.name === 'string' && item.name.trim() &&
+        typeof item.unit === 'string' && item.unit.trim(), 'Check the stock name and unit.');
+      const {id, name, unit} = item;
+      stock.set(id, {id, name, unit, qty: hundredths(item.qty, name), required: 0, extra: 0});
+    }
+    function lookup(id, unit, explicit) {
+      const item = stock.get(id);
+      check(item, 'An ingredient is missing from inventory.');
+      check(!explicit || unit === item.unit, 'Check the unit for ' + item.name + '.');
+      return item;
+    }
+    let requested = 0;
+    const menu = [];
+    for (const row of plan) {
+      const {recipe, servings} = row ?? {};
+      check(Number.isSafeInteger(servings) && servings >= 0, 'Enter whole, nonnegative servings.');
+      check(typeof recipe?.name === 'string' && recipe.name.trim() &&
+        Array.isArray(recipe.ings) && recipe.ings.length, 'Check the recipe and its ingredients.');
+      requested = safe(requested + servings);
+      const portions = new Map();
+      for (const tuple of recipe.ings) {
+        check(Array.isArray(tuple) && (tuple.length === 2 || tuple.length === 3),
+          'Check the ingredients for ' + recipe.name + '.');
+        const [id, qty, unit] = tuple;
+        const item = lookup(id, unit, tuple.length === 3);
+        const amount = hundredths(qty, item.name, true);
+        portions.set(item, safe((portions.get(item) ?? 0) + amount));
+        item.required = safe(item.required + amount * servings);
+      }
+      menu.push({name: recipe.name, servings, portions});
+    }
+    check(requested > 0, 'Enter at least one serving.');
+    for (const line of delivery) {
+      check(line && typeof line === 'object' && !('before' in line) && line.status !== 'Received',
+        'Preview only unreceived delivery lines.');
+      const item = lookup(line.id, line.unit, 'unit' in line);
+      check(!item.extra, 'Check repeated delivery lines for ' + item.name + '.');
+      item.extra = hundredths(line.qty, item.name, true);
+    }
+
+    function calculate(preview) {
+      const available = item => safe(item.qty + (preview ? item.extra : 0));
+      const remaining = new Map();
+      for (const item of stock.values()) remaining.set(item, available(item));
+      let covered = 0;
+      const dishes = menu.map(({name, servings, portions}) => {
+        const counts = Array.from(portions, ([item, qty]) =>
+          ({name: item.name, count: Math.floor(remaining.get(item) / qty)}));
+        const made = counts.reduce((n, row) => Math.min(n, row.count), servings);
+        for (const [item, qty] of portions) remaining.set(item, remaining.get(item) - made * qty);
+        covered += made;
+        const limits = made < servings ? counts.filter(c => c.count === made).map(c => c.name) : [];
+        return {name, requested: servings, covered: made, limits};
+      });
+      // Full-request deficits are independent of priority. Leftovers reflect actual coverage.
+      const ingredients = [];
+      for (const item of stock.values()) {
+        if (!item.required) continue;
+        const {id, name, unit, required} = item;
+        const have = available(item);
+        ingredients.push({id, name, unit, available: have / 100, required: required / 100,
+          short: Math.max(0, required - have) / 100, remaining: remaining.get(item) / 100});
+      }
+      return {requested, covered, complete: covered === requested, dishes, ingredients,
+        shortages: ingredients.filter(row => row.short > 0)};
+    }
+    return {ok: true, now: calculate(false), after: delivery.length ? calculate(true) : null};
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error;
+    return {ok: false, error: error.message, now: null, after: null};
+  }
+}
+
 function capacity(recipe, delivery = []) {
   const rows = recipe.ings.map(([id, portion]) => {
     const item = itemById(id);
@@ -855,6 +1024,7 @@ document.addEventListener('click', e => {
 });
 /* ================= dashboard ================= */
 function renderDashboard() {
+  updateService();
   const pizza = capacity(pizzaRecipe);
   const orders = openOrders().filter(po => po.sup === 'ff');
   const [produce] = orders;
@@ -1464,6 +1634,126 @@ $('#themeBtn').addEventListener('click', () => {
   const cur = r.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   r.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
 });
+
+// This session's example dinner. Order is deliberate, never optimized implicitly.
+const service = [{name: salmon.name, qty:'12'}, {name: pizzaRecipe.name, qty:'10'}];
+function renderDishes() {
+  $('#mixRows').innerHTML = service.map((row, i) => {
+    const name = esc(row.name), qty = row.qty;
+    return `<div class="dish-row">
+      <label class="dish-name" for="mix-${i}"><i aria-hidden="true">${i+1}</i>
+        <span>${name}<small id="cover-${i}"></small></span></label>
+      <input id="mix-${i}" data-servings="${i}" inputmode="numeric" type="number" min="0" max="999" step="1"
+        value="${esc(qty)}" aria-label="${name} servings">
+      <button data-first="${i}" title="Make ${name} first" aria-label="Make ${name} first" ${i===0?'disabled':''}>↑</button>
+      <button data-remove="${i}" title="Remove ${name}" aria-label="Remove ${name}" ${service.length===1?'disabled':''}>×</button>
+    </div>`;
+  }).join('');
+  const choices = recipes.filter(r => !service.some(row => row.name===r.name));
+  $('#mixAdd').innerHTML = '<option value="">'+ (choices.length ? '+ Add a dish' : 'All dishes added') +'</option>' +
+    choices.map(r => `<option value="${recipes.indexOf(r)}">${esc(r.name)}</option>`).join('');
+  $('#mixAdd').disabled = !choices.length;
+}
+const pluralUnit = (quantity,unit) => quantity===1 ? ({bunches:'bunch',lbs:'lb',heads:'head',liters:'liter'}[unit] || unit) : unit;
+function gaps(columns) {
+  return columns.shortages.map(({name,short,unit})=>`${short} ${esc(pluralUnit(short,unit))} of ${esc(name)}`).join(', ');
+}
+function summaryFor(columns, label) {
+  const pct=100*columns.covered/columns.requested;
+  const note=columns.complete?'Enough for the whole order.':'Short '+gaps(columns)+'.';
+  return `<span class="eyebrow">${esc(label)}</span>
+    <strong>${columns.covered} of ${columns.requested} plates</strong>
+    <div class="meal-stack" aria-hidden="true"><b style="width:${pct}%"></b></div>
+    <p class="${columns.complete?'ready':'runout'}">${note}</p>`;
+}
+
+function updateService() {
+  const orders=openOrders().filter(po=>po.sup==='ff');
+  const lines=orders.length ? orders.flatMap(po=>po.lines) :
+    suggested().filter(line=>line.sup==='ff' && selected(line));
+  let valid=true;
+  const wanted=service.map(({name,qty},i)=>{
+    // A change in Insights can replace a recipe while its dinner ticket is open.
+    const recipe=recipes.find(r=>r.name===name);
+    const input=$('#mix-'+i);
+    const ok=qty!=='' && input.validity.valid && Number.isSafeInteger(+qty) && +qty>=0 && +qty<=999;
+    valid=valid&&ok;
+    input.setAttribute('aria-invalid',String(!ok));
+    return {recipe, servings:+qty};
+  });
+  const result=valid ? servicePlan(items,wanted,lines) : {ok:false,error:'Enter whole servings from 0 to 999.'};
+  const {now,after}=result;
+  $('#mixLater').hidden=!after;
+  $('#mixLater').replaceChildren();
+  $('#splitItems').replaceChildren();
+  $('#math').hidden=!result.ok;
+  for(let i=0;i<service.length;i++) {
+    const dish=now?.dishes[i];
+    $('#cover-'+i).textContent=dish ?
+      dish.covered+' now'+(after?' · '+after.dishes[i].covered+' after':'')+
+      (dish.limits.length?' · '+dish.limits.join(', '):'') : '';
+  }
+  if(!result.ok) {
+    $('#mixNow').textContent=result.error;
+    $('#mixStatus').textContent='Check planned servings on the Dashboard.';
+    return;
+  }
+  $('#mixNow').innerHTML=summaryFor(now,'On hand');
+  if(after) {
+    const delivery=orders.length?'open produce orders':'selected produce';
+    $('#mixLater').innerHTML=summaryFor(after,'After delivery · '+delivery+' · '+fmt$(orderTotal(lines)));
+  }
+  $('#mixStatus').innerHTML=`<b>Dinner plan · ${now.covered} of ${now.requested} plates</b>`+
+    now.dishes.filter(d=>d.requested).map(d=>`${esc(d.name)} ${d.covered}/${d.requested}`).join(' · ');
+  const rows = now.ingredients.map((row,i)=>{
+    const uses=wanted.flatMap(({recipe,servings})=>{
+      const qty=recipe.ings.reduce((v,[id,q])=>id===row.id?v+hundredths(q):v,0);
+      return qty && servings ? [`${esc(recipe.name)} × ${servings} uses ${qty*servings/100}`] : [];
+    });
+    return {...row,uses,later:after?.ingredients[i]};
+  }).sort((a,b)=>b.uses.length-a.uses.length||Number(b.short>0)-Number(a.short>0));
+  $('#splitItems').innerHTML=rows.map(({name,unit,available,required,short,later,uses})=>
+    `<div><b>${esc(name)}</b> · ${esc(unit)}
+     <p>${uses.join(' · ')}</p>
+     <p class="${short?'missing':''}">Need ${required} · On hand ${available}${short?' · Short '+short:''}</p>`+
+     (later && later.available!==available ?
+       `<p>After delivery ${later.available}${later.short?' · Short '+later.short:''}</p>` : '')+'</div>').join('');
+}
+
+$('#mixRows').addEventListener('input',e=>{
+  const el=e.target.closest('[data-servings]');
+  if(!el)return;
+  service[Number(el.dataset.servings)].qty=el.value;
+  updateService();
+});
+$('#mixRows').addEventListener('click',e=>{
+  const b=e.target.closest('[data-first],[data-remove]');
+  if(!b || b.disabled)return;
+  const i=Number(b.dataset.first??b.dataset.remove);
+  const [item]=service.splice(i,1);
+  if(b.hasAttribute('data-first'))service.unshift(item);
+  renderDishes();
+  updateService();
+  $('#mix-'+(b.hasAttribute('data-first')?0:Math.min(i,service.length-1))).focus();
+});
+$('#mixAdd').addEventListener('change',e=>{
+  if(e.target.value==='')return;
+  const recipe=recipes[Number(e.target.value)];
+  if(!recipe || service.some(r=>r.name===recipe.name))return;
+  service.push({name:recipe.name,qty:'1'});
+  renderDishes();
+  updateService();
+  const el=$('#mix-'+(service.length-1));
+  el.focus();
+  el.select();
+});
+$('#showMix').addEventListener('click',()=>{
+  showView('dashboard');
+  $('#mixHeading').focus({preventScroll:true});
+  $('#meal').scrollIntoView({block:'start'});
+});
+renderDishes();
+
 renderAll();
 </script>
 

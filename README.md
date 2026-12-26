@@ -1,53 +1,54 @@
 # OnPar
 
-OnPar shows how many portions you can make from the stock on hand and
-which ingredient runs out first. The prep sheet changes when you receive a delivery.
+There’s enough basil for ten pizzas. Then somebody orders twelve plates of salmon.
 
 ## Tonight’s service
 
-You have enough basil for ten pizzas. What should you order?
+[Download the kitchen demo](https://github.com/NexumCorpus/OnParV2/releases/download/demo-3/onpar-demo.html) and open it in a browser. The restaurant is fictional. Nothing goes to a supplier.
 
-[Download the offline demo](https://github.com/NexumCorpus/OnParV2/releases/download/demo-2/onpar-demo.html)
-and open it in a browser. The stock is fictional. It can’t send a real order.
-You can also [read the test](tests/e2e/offline-demo.spec.ts).
+Try moving pizza to the top of the dinner plan. How many people can you feed now?
+[Read the test](tests/e2e/offline-demo.spec.ts#L305) or open **See the ingredient split** to check the math.
 
-Choose **Review produce order** and change the basket at Fresh Farms Direct.
+<details>
+<summary>What changes when the truck arrives?</summary>
 
-| Basket | Cost | Margheritas on hand | After delivery |
-| --- | ---: | ---: | ---: |
-| Basil | $20.00 | 10 | 20 |
-| Basil and tomatoes | $90.40 | 10 | 36 |
-| Basil, tomatoes and lettuce | $126.40 | 10 | 36 |
+Change the pizza order to 40 and put the salmon first. Choose **Review produce order** and leave out the lettuce.
 
-Leave out the lettuce. Draft the order, mark it sent and check Kitchen.
-You can still make ten. Now receive the delivery in Purchasing. The count
-rises to 36 and mozzarella becomes the constraint.
+| Fresh Farms order | Cost | Pizzas after 12 salmon plates |
+| --- | ---: | ---: |
+| No delivery | $0.00 | 4 |
+| Basil | $20.00 | 20 |
+| Basil and tomatoes | $90.40 | 36 |
+| Basil, tomatoes and lettuce | $126.40 | 36 |
 
-Try losing a bunch of basil in Waste or posting the salmon special in
-Insights. Capacity is calculated for each recipe independently. Dishes
-can compete for the same stock. The savings calculator is a separate
-hypothetical scenario. **Reset** or reload to start over.
+Drafting or sending an order leaves the count at four. Receive the basil and tomatoes in Purchasing and check Kitchen again. You’re still a pound of mozzarella short of all forty pizzas.
+
+The plan takes whole portions in the order you choose. It uses the regular recipes and leaves your stock alone. The salmon special has a separate daily limit. Reset or reload to start over.
+
+</details>
 
 ## Product surface
 
 | Surface | Purpose |
 |---|---|
-| Dashboard | Operational overview and priority signals |
-| Inventory | Item-level stock visibility and intake |
-| Purchasing | Purchase orders from draft through detail view |
-| Suppliers | Vendor records and sourcing context |
-| Recipes | Ingredient and costing relationships |
-| Waste | Waste capture and trend visibility |
-| Analytics | Measured operating patterns |
-| Insights | Decision-oriented summaries |
-| Kitchen | Focused kitchen-facing workflow |
-| Onboarding and settings | Organization setup and configuration |
+| Dashboard | Plan prep and check low stock |
+| Inventory | Count deliveries and ingredients |
+| Purchasing | Follow a purchase order from draft to receipt |
+| Suppliers | Look up vendors |
+| Recipes | Compare ingredients and plate costs |
+| Waste | Record losses and check trends |
+| Analytics | Review spending and usage |
+| Insights | Consider a menu or supplier change |
+| Kitchen | Check what the line can serve |
+| Onboarding and settings | Set up a restaurant |
 
 The repository also includes authentication, Stripe integration points,
 Supabase-backed data access, Sentry instrumentation, responsive marketing pages,
 and automated unit and end-to-end test surfaces.
 
 ## Test the offline demo
+
+Run `node demo/publish.mjs --check` to compare the static page with the demo. Omit `--check` to rebuild `docs/index.html` locally. Both commands work offline.
 
 After installing the repository dependencies, run these commands from its root.
 The [standalone tests](tests/e2e/offline-demo.spec.ts) open a local file
@@ -129,9 +130,7 @@ signed-in specs run in CI only when the repository defines the
 `SUPABASE_E2E_URL`, `SUPABASE_E2E_ANON_KEY`, `E2E_EMAIL`, and `E2E_PASSWORD`
 secrets; otherwise they show as skipped in the log.
 
-These are separate gates: a green type-check does not imply the browser workflow
-passes, and local tests do not establish that an external Supabase or Stripe
-configuration is production-ready.
+Check browser results separately from the type-check. Verify Supabase and Stripe in your own deployment before using either with customers.
 
 ## Stack
 
@@ -144,13 +143,6 @@ configuration is production-ready.
 
 ## Current posture
 
-This repository contains the application and its deployment configuration. A
-public hosted demo is not currently declared in the repository metadata, so the
-README intentionally makes no uptime, customer-count, savings, or production
-reliability claim.
+The dinner plan runs in the standalone demo. The full app needs its own accounts and data. The sample figures come from a fictional shift. Savings in a real restaurant are unmeasured.
 
-## Portfolio
-
-[Nexum Corpus](https://github.com/NexumCorpus) builds tools for checking
-decisions against evidence. In this kitchen, compare the suggested order,
-its receipt and the portions someone can actually serve.
+[More projects from Nexum Corpus](https://github.com/NexumCorpus)
