@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-rQbl1kyqWfeXd4B6ZhPsLOHH9Ou/9e4SdIIVQjGee4Y='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-irBI3YID+f4+eWNX7PDA4jq0UsyYPlzgVDV9YW/xwJg='">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OnPar · Harvest &amp; Rye | Offline restaurant demo</title>
@@ -488,6 +488,33 @@
     .meal input {padding:3px 5px}
     .meal h2 {font-size:23px}
   }
+  /* Keep the document scrollable even when the OS hides scrollbars. */
+  html { overflow-y: auto; }
+  @media (pointer:fine) and (min-width: 500px) {
+    html { overflow-y: scroll; scrollbar-gutter: stable; }
+    html::-webkit-scrollbar { width: 15px; }
+    html::-webkit-scrollbar-track { background: var(--bg); }
+    html::-webkit-scrollbar-thumb { border-radius: 12px; background: var(--muted); border: 3px solid var(--bg); }
+  }
+  .pager { display:flex; align-items:center; gap:4px; margin-right:6px; }
+  .pager[hidden] { display:none; }
+  .pager .ghost-btn { font-size:18px; padding:0; min-width:40px; color:var(--brand-strong); }
+  .pager span { font-size:13px; color:var(--muted); margin-right:5px; }
+  .pager [aria-disabled="true"] { opacity:.38; cursor:default; }
+  @media (max-width: 530px) {
+    .pager span { display:none; }
+    .pager { margin-right:0; gap:2px; }
+    .pager .ghost-btn { min-width:32px; }
+    .top-row { padding-inline:6px; flex-wrap:wrap; }
+    .logo { font-size:18px; }
+    .logo svg { display:none; }
+    .top-actions { gap:3px; }
+  }
+  @media (max-width: 365px) {
+    .top-row { gap:3px; }
+    .top-actions .ghost-btn:not(.page-btn) { padding-inline:4px; }
+  }
+  @media print { .pager { display:none; } }
 </style>
 </head>
 <body>
@@ -503,6 +530,11 @@
     </span>
     <span class="rest-name">Harvest &amp; Rye &middot; Bar + Kitchen</span>
     <div class="top-actions">
+      <div class="pager" id="pager" role="group" aria-label="Scroll page" hidden>
+        <span>Page</span>
+        <button type="button" class="ghost-btn page-btn" id="pageUp" aria-label="Page up" title="Page up">↑</button>
+        <button type="button" class="ghost-btn page-btn" id="pageDown" aria-label="Page down" title="Page down">↓</button>
+      </div>
       <button class="ghost-btn" id="pitchBtn" aria-pressed="false" title="Show a guide for each screen">Guide</button>
       <button class="ghost-btn" id="themeBtn" title="Toggle light/dark" aria-label="Toggle light or dark theme">Theme</button>
       <button class="ghost-btn" id="resetBtn" title="Restore original demo data">Reset</button>
@@ -1757,6 +1789,29 @@ $('#showMix').addEventListener('click',()=>{
 renderDishes();
 
 renderAll();
+
+// Use the document's native scrolling. No wheel or touch interception.
+const pager = $('#pager');
+function updatePager() {
+  const root = document.scrollingElement;
+  const limit = root.scrollHeight - root.clientHeight;
+  pager.hidden = limit <= 1;
+  $('#pageUp').setAttribute('aria-disabled', String(root.scrollTop <= 1));
+  $('#pageDown').setAttribute('aria-disabled', String(root.scrollTop >= limit - 1));
+}
+function pageBy(sign) {
+  const top = $('.top');
+  const overlap = getComputedStyle(top).position === 'sticky' ? top.offsetHeight : 0;
+  const amount = Math.max(48, document.documentElement.clientHeight - overlap - 54);
+  window.scrollBy(0, sign * amount);
+  updatePager();
+}
+$('#pageUp').addEventListener('click', () => pageBy(-1));
+$('#pageDown').addEventListener('click', () => pageBy(1));
+window.addEventListener('scroll', updatePager, {passive:true});
+window.addEventListener('resize', updatePager);
+new ResizeObserver(updatePager).observe(document.body);
+updatePager();
 </script>
 
 </body>
