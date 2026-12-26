@@ -3,27 +3,38 @@
 
   <p><strong>Know what is on hand, what it costs, what is being wasted, and what to order next.</strong></p>
 
-  <p><a href="#product-surface">Product surface</a> · <a href="#local-setup">Local setup</a> · <a href="#verification">Verification</a> · <a href="https://github.com/NexumCorpus">Nexum Corpus</a></p>
+  <p><a href="#tonights-service">Try tonight’s service</a> · <a href="#product-surface">Inside the app</a> · <a href="#local-setup">Local setup</a> · <a href="#verification">Verification</a> · <a href="https://github.com/NexumCorpus">Nexum Corpus</a></p>
 </div>
 
 ---
 
-OnPar is an operations system for independent restaurants. It brings inventory,
-purchasing, suppliers, recipes, waste, analytics, and kitchen-facing workflows
-into one calm interface so operators can spend less time reconciling spreadsheets
-and more time acting on the numbers.
+OnPar connects purchasing to the prep sheet in an independent restaurant.
+A cook can see how many portions are on hand and which ingredient runs out first.
 
-## The operating question
+## Tonight’s service
 
-Restaurant inventory software often records yesterday. OnPar is organized around
-the next decision:
+**You have enough basil for ten pizzas. What should you order?**
 
-- What is running low?
-- What changed in cost?
-- What should be purchased?
-- Where is waste accumulating?
-- Which recipes and suppliers are changing margin?
-- What does the kitchen need to see right now?
+[Download the offline demo](https://github.com/NexumCorpus/OnParV2/releases/download/demo-1/onpar-demo.html)
+and open it in a browser. The whole [demo](demo/onpar-demo.html) fits in one
+file. It uses a fictional restaurant and sends nothing to a supplier.
+
+Choose **Review produce order** and change the basket at Fresh Farms Direct.
+
+| Basket | Cost | Margheritas on hand | After delivery |
+| --- | ---: | ---: | ---: |
+| Basil | $20.00 | 10 | 20 |
+| Basil and tomatoes | $90.40 | 10 | 36 |
+| Basil, tomatoes and lettuce | $126.40 | 10 | 36 |
+
+Leave out the lettuce. Draft the order, mark it sent and check Kitchen.
+You can still make ten. Now receive the delivery in Purchasing. The count
+rises to 36 and mozzarella becomes the constraint.
+
+Try losing a bunch of basil in Waste or posting the salmon special in
+Insights. Capacity is calculated for each recipe independently. Dishes
+can compete for the same stock. The savings calculator is a separate
+hypothetical scenario. **Reset** or reload to start over.
 
 ## Product surface
 
@@ -44,18 +55,23 @@ The repository also includes authentication, Stripe integration points,
 Supabase-backed data access, Sentry instrumentation, responsive marketing pages,
 and automated unit and end-to-end test surfaces.
 
-## See it in ten seconds
+## Test the offline demo
 
-Open [`demo/onpar-demo.html`](./demo/onpar-demo.html) in a browser. It is a
-single self-contained file (no network, no install) that walks eight views with
-sample data: Dashboard, Inventory, Waste, Purchasing, Recipes, Insights, ROI,
-and the Kitchen display. Suppliers, Analytics, Onboarding, and settings are in
-the app but not in the demo.
+After installing the repository dependencies, run these commands from its root.
+The [standalone tests](tests/e2e/offline-demo.spec.ts) open a local file
+with networking disabled across desktop, mobile and 320-pixel layouts.
+They need no app server, Supabase account or environment file.
+
+```sh
+npx playwright install chromium
+npx playwright test --config playwright.demo.config.ts
+```
+
+Set `ONPAR_BROWSER=chrome` to use a local Chrome installation instead.
 
 ## Local setup
 
-Requirements: Node.js 20+, npm, and a free Supabase project for anything past
-the marketing pages.
+The full application uses Node.js 20+, npm and a Supabase project for signed-in work.
 
 ```bash
 git clone https://github.com/NexumCorpus/OnParV2.git
@@ -143,8 +159,6 @@ reliability claim.
 
 ## Portfolio
 
-OnPar is the commercial product surface inside
-[Nexum Corpus](https://github.com/NexumCorpus), an estate focused on verifiable
-machine work. The research infrastructure is not required to run OnPar; the
-shared principle is narrower: operational claims should be inspectable, and
-software should say clearly what it has and has not proved.
+[Nexum Corpus](https://github.com/NexumCorpus) builds tools for checking
+decisions against evidence. In this kitchen, compare the suggested order,
+its receipt and the portions someone can actually serve.

@@ -3,65 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body>
-<title>OnPar — Live Product Demo</title>
+<title>OnPar · Harvest &amp; Rye | Offline restaurant demo</title>
 <style>
-  :root {
-    --bg: #f6f8f6;
-    --card: #ffffff;
-    --ink: #17211b;
-    --ink-2: #55645b;
-    --muted: #87938b;
-    --line: #e2e8e3;
-    --grid: #eaeeea;
-    --brand: #16a34a; --mark: #16a34a;
-    --brand-strong: #15803d;
-    --brand-ink: #116434;
-    --brand-soft: #e8f6ee;
-    --warn: #b45309;
-    --warn-soft: #fdf1dc;
-    --crit: #cc2f2f;
-    --crit-soft: #fdeaea;
-    --shadow: 0 1px 2px rgba(23,33,27,.05), 0 4px 14px rgba(23,33,27,.05);
-    --radius: 10px;
+:root {
+    color-scheme: light dark;
+    --bg: light-dark(#f5f5f0, #101915);
+    --card: light-dark(#fff, #18261f);
+    --ink: light-dark(#182b23, #f2f5ec);
+    --ink-2: light-dark(#465c52, #bed0c3);
+    --muted: light-dark(#57695f, #a7beaf);
+    --line: light-dark(#dadfd8, #344a3e);
+    --grid: light-dark(#e8ebe5, #2b4035);
+    --brand: light-dark(#126548, #8bd6ae);
+    --mark: light-dark(#22825c, #76cba1);
+    --brand-strong: light-dark(#0b5139, #b0ecc6);
+    --brand-ink: light-dark(#115a3f, #aae8c0);
+    --brand-soft: light-dark(#e3f2e8, #203f30);
+    --warn: light-dark(#8a470a, #ffc483);
+    --warn-soft: light-dark(#fff1d6, #473216);
+    --crit: light-dark(#a43229, #ffaba2);
+    --crit-soft: light-dark(#ffede9, #472823);
+    --shadow: 0 2px 3px rgba(20,39,28,.035);
+    --radius: 12px;
+    --header-space: 120px;
+    scroll-padding-top: var(--header-space);
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0e1411; --card: #17211a; --ink: #e8efe9; --ink-2: #a7b4aa;
-      --muted: #778379; --line: #263028; --grid: #212b23;
-      --brand: #2fbf66; --mark: #22ab5b; --brand-strong: #4ccf7e; --brand-ink: #7fdda2;
-      --brand-soft: #14301f; --warn: #e8a33d; --warn-soft: #33270f;
-      --crit: #ef6161; --crit-soft: #3a1717;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.25);
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0e1411; --card: #17211a; --ink: #e8efe9; --ink-2: #a7b4aa;
-    --muted: #778379; --line: #263028; --grid: #212b23;
-    --brand: #2fbf66; --mark: #22ab5b; --brand-strong: #4ccf7e; --brand-ink: #7fdda2;
-    --brand-soft: #14301f; --warn: #e8a33d; --warn-soft: #33270f;
-    --crit: #ef6161; --crit-soft: #3a1717;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.25);
-  }
-  :root[data-theme="light"] {
-    --bg: #f6f8f6; --card: #ffffff; --ink: #17211b; --ink-2: #55645b;
-    --muted: #87938b; --line: #e2e8e3; --grid: #eaeeea;
-    --brand: #16a34a; --mark: #16a34a; --brand-strong: #15803d; --brand-ink: #116434;
-    --brand-soft: #e8f6ee; --warn: #b45309; --warn-soft: #fdf1dc;
-    --crit: #cc2f2f; --crit-soft: #fdeaea;
-    --shadow: 0 1px 2px rgba(23,33,27,.05), 0 4px 14px rgba(23,33,27,.05);
-  }
-
+  :root[data-theme="dark"] { color-scheme: dark; }
+  :root[data-theme="light"] { color-scheme: light; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .mobile-label { display: none; }
+  :focus-visible { outline: 3px solid var(--brand-strong); outline-offset: 2px; }
+  .tab:focus-visible { outline-offset: -4px; }
+  .grid > *, .frm > * { min-width: 0; }
+  .btn:disabled { cursor: default; opacity: .58; }
+  button:active:not(:disabled) { transform: translateY(1px); }
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
     font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  button { font: inherit; cursor: pointer; }
+  button { font: inherit; cursor: pointer; touch-action: manipulation; }
   button:focus-visible, select:focus-visible, input:focus-visible {
-    outline: 2px solid var(--brand); outline-offset: 2px;
+    outline: 3px solid var(--brand-strong); outline-offset: 2px;
   }
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
@@ -73,31 +57,28 @@
     border-bottom: 1px solid var(--line);
   }
   .top-row {
-    max-width: 1100px; margin: 0 auto; padding: 10px 16px;
+    max-width: 1120px; margin: 0 auto; padding: 10px 16px;
     display: flex; align-items: center; gap: 12px;
   }
-  .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; }
+  .logo { display: flex; align-items: center; gap: 8px; font-weight: 750; font-size: 21px; letter-spacing: -.04em; }
   .logo svg { flex: none; }
-  .rest-name {
-    font-size: 13px; color: var(--ink-2); padding: 3px 10px;
-    border: 1px solid var(--line); border-radius: 999px; white-space: nowrap;
-  }
+  .rest-name { font-size: 13px; color: var(--ink-2); border-left: 1px solid var(--line); padding-left: 14px; }
   .top-actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
   .ghost-btn {
     background: none; border: 1px solid var(--line); color: var(--ink-2);
-    border-radius: 8px; padding: 5px 11px; font-size: 13px;
+    border-radius: 8px; padding: 5px 11px; font-size: 13px; min-height: 40px;
   }
   .ghost-btn:hover { border-color: var(--brand); color: var(--brand-ink); }
   .ghost-btn[aria-pressed="true"] { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); font-weight: 600; }
 
   .tabs {
-    max-width: 1100px; margin: 0 auto; padding: 0 8px;
+    max-width: 1120px; margin: 0 auto; padding: 0 8px;
     display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none;
   }
   .tabs::-webkit-scrollbar { display: none; }
   .tab {
     background: none; border: none; border-bottom: 2px solid transparent;
-    padding: 9px 13px; color: var(--ink-2); font-size: 14px; white-space: nowrap;
+    padding: 9px 13px; min-height: 44px; color: var(--ink-2); font-size: 14px; white-space: nowrap;
   }
   .tab:hover { color: var(--ink); }
   .tab[aria-selected="true"] { color: var(--brand-ink); border-bottom-color: var(--brand); font-weight: 600; }
@@ -108,7 +89,7 @@
   }
 
   /* ---------- layout ---------- */
-  main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 64px; }
+  main { max-width: 1120px; margin: 0 auto; padding: 22px 16px 54px; }
   section[hidden] { display: none; }
   .pitch-note {
     display: none; border: 1px solid var(--warn); background: var(--warn-soft);
@@ -118,11 +99,11 @@
   .pitch-note b { color: var(--warn); }
   body.pitch .pitch-note { display: block; }
 
-  h2 { font-size: 20px; margin: 0 0 4px; letter-spacing: -.01em; text-wrap: balance; }
+  h2 { font-size: 25px; margin: 0 0 4px; letter-spacing: -.01em; text-wrap: balance; }
   .sub { color: var(--ink-2); font-size: 13.5px; margin: 0 0 16px; }
   .grid { display: grid; gap: 14px; }
   .kpis { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
-  .two-col { grid-template-columns: 1fr 1fr; }
+  .two-col { grid-template-columns: repeat(2,minmax(0,1fr)); }
   @media (max-width: 760px) { .two-col { grid-template-columns: 1fr; } }
 
   .card {
@@ -147,11 +128,9 @@
   .badge.neutral { background: var(--bg); color: var(--ink-2); border: 1px solid var(--line); }
 
   .btn {
-    background: var(--brand); border: none; color: #fff; font-weight: 600;
+    min-height: 44px; background: var(--brand); border: none; color: light-dark(#fff, #06130b); font-weight: 600;
     border-radius: 8px; padding: 8px 16px; font-size: 14px;
   }
-  :root[data-theme="dark"] .btn { color: #06130b; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn { color: #06130b; } }
   .btn:hover { background: var(--brand-strong); }
   .btn.small { padding: 5px 12px; font-size: 13px; }
   .btn.outline { background: none; border: 1px solid var(--line); color: var(--ink-2); font-weight: 500; }
@@ -169,7 +148,7 @@
 
   .stepper { display: inline-flex; align-items: center; gap: 6px; }
   .stepper button {
-    width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--line);
+    width: 40px; height: 40px; border-radius: 7px; border: 1px solid var(--line);
     background: var(--card); color: var(--ink); font-weight: 700; line-height: 1;
   }
   .stepper button:hover { border-color: var(--brand); color: var(--brand-ink); }
@@ -177,7 +156,7 @@
 
   /* ---------- forms ---------- */
   .frm { display: grid; gap: 10px; grid-template-columns: 1.4fr .6fr 1fr auto; align-items: end; }
-  @media (max-width: 760px) { .frm { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) { .frm { grid-template-columns: repeat(2,minmax(0,1fr)); } }
   .frm label { font-size: 12px; color: var(--ink-2); font-weight: 600; display: block; margin-bottom: 4px; }
   .frm select, .frm input {
     width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
@@ -200,20 +179,108 @@
   .insight.done { opacity: .5; }
 
   /* ---------- recipes ---------- */
-  .recipe-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .recipe-grid { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
   .r-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .r-head .price { font-weight: 700; font-size: 17px; }
+  .r-head .price { font-weight: 750; font-size: 21px; letter-spacing: -.04em; }
   .margin-bar { height: 6px; border-radius: 3px; background: var(--grid); margin: 8px 0 4px; overflow: hidden; }
   .margin-bar i { display: block; height: 100%; border-radius: 3px; background: var(--brand); }
   .margin-bar i.low { background: var(--warn); }
   .ing { font-size: 12.5px; color: var(--ink-2); display: flex; justify-content: space-between; padding: 2px 0; }
   .ing .c { font-variant-numeric: tabular-nums; }
 
-  /* ---------- purchasing ---------- */
-  .po { display: flex; flex-direction: column; gap: 8px; }
-  .po-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .po-head .total { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* ---------- dinner prep ---------- */
+  .shift {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    overflow: hidden;
+    background: #103f32;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+  }
+  .brief {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(22px, 3vw, 38px);
+    color: #fffff4;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .sprig {
+    position: absolute; z-index: -1; width: 38%; right: -6%; bottom: -6%;
+    color: #b3de9f; opacity: .23; transform: rotate(-12deg); pointer-events: none;
+  }
+  .eyebrow, .sheet h3, .po-ref {
+    font: 600 12px/1.4 ui-monospace, Consolas, monospace;
+    text-transform: uppercase; letter-spacing: .09em;
+  }
+  .eyebrow { color: #bfdda9; }
+  .brief h2 {
+    font: 400 clamp(34px, 3.7vw, 48px)/1.1 Georgia, serif;
+    letter-spacing: -.04em; margin: 14px 0 10px; text-wrap: balance;
+  }
+  .brief p { margin: 0 0 22px; color: #e0eee4; max-width: 41ch; text-wrap: pretty; }
+  .brief .btn { background: #e3f3ae; color: #143728; min-height: 46px; }
+  .brief .btn:hover { background: #f3ffd2; }
+  .brief .btn:focus-visible, #kPizza .btn:focus-visible { outline-color: #fff; }
+  .sheet {
+    background: var(--card); padding: 24px 28px 18px;
+    border: 1px solid var(--line); border-radius: 0 16px 16px 0;
+  }
+  .sheet h3 { color: var(--ink); margin: 0 0 8px; padding-bottom: 10px; border-bottom: 1px dashed var(--muted); }
+  .sheet :is(td, th) { padding: 6px 8px; }
+  .sheet .limit td { color: var(--warn); background: var(--warn-soft); font-weight: 650; }
+  .sheet td:last-child { font-weight: 700; }
+  .sheet tr:last-child td { border: 0; }
+  #kpiRow {
+    margin: 18px 0; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0; padding: 6px 0;
+  }
+  #kpiRow > div { padding: 0 20px; border-left: 1px solid var(--line); }
+  #kpiRow > div:first-child { border-left: none; padding-left: 2px; }
+  #kpiRow h3 { font-size: 13px; margin: 0; font-weight: 600; color: var(--ink-2); }
+  #kpiRow strong { display: block; font-size: 26px; line-height: 1.25; margin: 5px 0 0; letter-spacing: -.025em; }
+  #kpiRow span { font-size: 12.5px; }
+  #pipeline, #kPizza {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  #kPizza { margin: 0 0 22px; padding: 18px; background: #183d2d; border-radius: 10px; }
+  #kPizza h3 { color: #b6d9c7; }
+  #kPizza strong { font-size: 26px; margin-right: 12px; }
+  #kPizza span { display: inline-block; font-size: 14px; }
+  #kPizza .btn { background: #e3f3ae; color: #143728; }
 
+  /* ---------- purchasing ---------- */
+  .section-head, .po-head, .po-action, .impact-note {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .section-head { justify-content: space-between; margin-bottom: 8px; }
+  .section-head .sub { margin: 0; }
+  #suggestSub { margin-bottom: 16px; }
+  .po { padding: 20px 24px; font-variant-numeric: tabular-nums; }
+  .po-head h3 { font-size: 18px; color: var(--ink); margin: 0; letter-spacing: -.02em; }
+  .po-ref { font-size: 12px; color: var(--muted); letter-spacing: .02em; }
+  .po .total { margin-left: auto; font-size: 21px; }
+  .po-lines { padding: 0; margin: 12px 0 0; list-style: none; border-top: 1px dashed var(--line); }
+  .po-line {
+    display: grid; grid-template-columns: minmax(190px, 1fr) 1fr 120px 90px;
+    align-items: center; gap: 10px; min-height: 48px;
+    border-bottom: 1px solid var(--grid); font-size: 14px;
+  }
+  .po-line label { font-weight: 600; display: flex; align-items: center; gap: 12px; min-height: 46px; cursor: pointer; }
+  .po-line input { width: 20px; height: 20px; flex: none; accent-color: var(--brand); margin: 0; cursor: pointer; }
+  .po-count, .po-action span, .omitted { color: var(--ink-2); font-size: 13px; }
+  .po-qty, .po-amount { text-align: right; }
+  .po-amount { font-weight: 650; }
+  .impact-note { padding: 12px 16px; color: var(--brand-ink); background: var(--brand-soft); border-radius: 8px; margin-top: 14px; justify-content: space-between; }
+  .impact-note span { font-size: 16px; font-weight: 650; }
+  .po-action { margin-top: 14px; justify-content: flex-end; }
+  .po-action span { margin-right: auto; }
+  .order-link { border: none; display: block; background: none; color: var(--brand-ink); text-decoration: underline; padding: 4px; min-height: 36px; }
+  #lowOnly[aria-pressed="true"] { background: var(--brand-soft); color: var(--brand-ink); border-color: var(--brand); }
+  .roi-row .v { white-space: normal; text-align: right; overflow-wrap: anywhere; }
   /* ---------- kitchen ---------- */
   .kitchen {
     background: #0c120e; color: #eef5ef; border-radius: 14px; padding: 26px;
@@ -222,13 +289,13 @@
   .kitchen .k-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
   .kitchen h3 { color: #8fa398; margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; }
   .kitchen .clock { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .k-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .k-cols { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; }
   @media (max-width: 700px) { .k-cols { grid-template-columns: 1fr; } }
   .k-item { display: flex; justify-content: space-between; gap: 10px; padding: 11px 0; border-bottom: 1px solid #1d2a20; font-size: 19px; font-weight: 600; }
   .k-item .k-meta { color: #8fa398; font-size: 14px; font-weight: 500; white-space: nowrap; }
   .k-item.k-crit .k-meta { color: #ff8a8a; }
   .k-item.k-warn .k-meta { color: #ffce7a; }
-  .k-note { color: #5d6f64; font-size: 12.5px; margin-top: 16px; }
+  .k-note { color: #a8baae; font-size: 12.5px; margin-top: 16px; }
 
   /* ---------- charts ---------- */
   .chart-wrap { position: relative; }
@@ -243,12 +310,13 @@
   .bench-track { position: relative; height: 14px; border-radius: 7px;
     background: linear-gradient(90deg, var(--brand-soft), var(--warn-soft) 55%, var(--crit-soft)); }
   .bench-mark { position: absolute; top: -5px; width: 4px; height: 24px; border-radius: 2px; background: var(--brand-strong); }
-  .bench-scale { display: flex; justify-content: space-between; color: var(--muted); font-size: 11.5px; }
+  .bench-scale { display: flex; justify-content: space-between; color: var(--muted); font-size: 11.5px; position: relative; }
+  .bench-scale span:nth-child(2) { position: absolute; left: 33.333%; transform: translateX(-50%); }
 
   /* ---------- toast ---------- */
   #toasts { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 100;
-            display: flex; flex-direction: column; gap: 8px; align-items: center; }
-  .toast { background: var(--ink); color: var(--bg); padding: 9px 18px; border-radius: 999px;
+            display: flex; flex-direction: column; gap: 8px; align-items: center; width: min(92vw,560px); pointer-events: none; }
+  .toast { background: var(--ink); color: var(--bg); padding: 9px 18px; border-radius: 12px; text-align:center;
            font-size: 13.5px; font-weight: 600; box-shadow: var(--shadow); animation: pop .18s ease-out; }
   @keyframes pop { from { transform: translateY(8px); opacity: 0; } }
 
@@ -265,20 +333,108 @@
   }
   .roi-row { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; font-size: 13.5px; border-bottom: 1px solid var(--grid); }
   .roi-row:last-of-type { border-bottom: none; }
-  .roi-row .v { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
-  .roi-hero { text-align: center; padding: 16px 10px 6px; }
+  .roi-row .v { font-variant-numeric: tabular-nums; font-weight: 600; overflow-wrap: anywhere; }
+  .roi-hero { text-align: center; padding: 16px 10px 6px; overflow-wrap: anywhere; }
   .roi-hero .n { font-size: 40px; font-weight: 800; letter-spacing: -.03em; color: var(--brand-ink); }
   .roi-hero .c { color: var(--muted); font-size: 12.5px; }
   .k-special { background: #33270f; border: 1px solid #7a5a1d; color: #ffce7a; border-radius: 10px;
     padding: 10px 16px; margin-bottom: 18px; font-size: 16px; font-weight: 600; }
 
-  @media (max-width: 560px) {
-    .rest-name { display: none; }
-    .top-row { padding: 8px 10px; }
+@media (max-width: 900px) {
+    #view-inventory thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+    #invBody tr {
+      display: grid; grid-template-columns: 1fr auto; gap: 4px 10px;
+      padding: 12px 0; border-bottom: 1px solid var(--line); align-items: center;
+    }
+    #invBody td { padding: 0; border: none; }
+    #invBody td:nth-child(1) { font-size: 15px; }
+    #invBody td:nth-child(2), #invBody td:nth-child(4), #invBody td:nth-child(5) { text-align: right; }
+    #invBody td:nth-child(3):not(:last-child) { grid-row: 2 / 4; }
+    #invBody td:last-child { grid-column: 1 / -1; }
+    .mobile-label { display: inline; }
+    .stepper button { width: 44px; height: 44px; }
+    .stepper .qty { min-width: 74px; }
+    .po-line { grid-template-columns: 1fr 1fr auto 75px; }
+    .sheet { padding: 20px 16px; }
+    .brief h2 { font-size: 34px; }
   }
-</style>
+  @media (max-width: 760px) {
+    :root { --header-space: 152px; }
+    .rest-name { display: none; }
+    .top-row { padding: 6px 12px; gap: 6px; }
+    .top-actions { gap: 5px; }
+    .tabs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); padding: 0 4px; gap: 0; }
+    .tab { font-size: 13px; padding: 5px 1px; min-height: 42px; }
+    .tab[aria-selected="true"] { background: var(--brand-soft); border-radius: 6px 6px 0 0; }
+    .ghost-btn { padding: 4px 9px; min-height: 42px; }
+    .shift { grid-template-columns: minmax(0,1fr); }
+    .brief p { margin-bottom: 15px; max-width: 46ch; }
+    .sheet { border-radius: 0 0 16px 16px; padding: 16px; }
+    .sheet h3 { margin: 0 0 4px; padding-bottom: 8px; }
+    .sheet :is(td, th) { padding: 5px 4px; }
+    #kpiRow { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 14px; }
+    #kpiRow > div:nth-child(odd) { border: 0; padding: 0 0 0 8px; }
+    #kpiRow > div:nth-child(even) { padding-right: 0; }
+    .po { padding: 16px; }
+    .po-head { gap: 6px 10px; }
+    .po-head h3 { font-size: 17px; }
+    .po-ref { order: 4; width: 100%; }
+    .po-line { grid-template-columns: minmax(0,1fr) auto; gap: 0 6px; padding: 6px 0; min-height: 62px; }
+    .po-line label { gap: 8px; min-height: 42px; }
+    .po-line input { margin-left: 3px; }
+    .po-amount { grid-row: 1; grid-column: 2; }
+    .po-count, .po-qty { font-size: 12.5px; }
+    .po-action > span { width: 100%; }
+    .po-action button { flex: 1; padding: 8px; }
+    .impact-note { padding: 10px 12px; gap: 1px; font-size: 14px; }
+    .impact-note span { font-size: 15px; }
+    .roi-row .v { white-space: normal; flex: 1 0 34%; }
+    .kitchen { padding: 16px; }
+    .k-item { font-size: 16px; flex-wrap: wrap; gap: 3px; }
+    #kPizza { padding: 12px; }
+    #kPizza span { display: block; }
+    #kPizza .btn { width: 100%; }
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .frm select, .frm input, #invFilter, #invSearch { font-size: 16px !important; min-height: 44px; }
+    .demo-ribbon { font-size: 12px; padding: 5px; }
+  }
+  @media (max-width: 520px) {
+    main { padding: 12px 12px 48px; }
+    .brief { padding: 22px 18px; }
+    .brief h2 { margin-top: 10px; font-size: clamp(28px, 8.7vw, 38px); }
+    .brief p { font-size: 14px; }
+    .sprig { width: 41%; opacity: .17; }
+    .sheet h3 { font-size: 11px; }
+    .sheet table { font-size: 13px; }
+    .sheet th { font-size: 10.5px; }
+    .po .total { font-size: 18px; }
+    .section-head .btn { width: 100%; }
+    .grid { gap: 12px; }
+    #view-waste .kpis .card { padding: 12px; }
+    #view-waste .kpi-val, .kitchen .clock { font-size: 22px; }
+    #view-waste table :is(td,th) { padding: 8px 4px; font-size: 12px; }
+    .roi-hero .n { font-size: 32px; overflow-wrap: anywhere; }
+  }
+  @media (max-width: 365px) {
+    .tab { font-size: 12px; }
+    .ghost-btn { padding: 4px 7px; font-size: 12px; }
+    .logo { gap: 3px; font-size: 19px; }
+    .demo-ribbon, .eyebrow { font-size: 11px; }
+    .sheet { padding: 14px 10px; }
+    .sheet table { font-size: 12px; }
+    .card { padding: 12px; }
+    .po-action .btn { font-size: 13px; }
+    .stepper .qty { min-width: 60px; }
+  }
+  @media (max-height: 560px) {
+    .top { position: static; }
+    :root { --header-space: 8px; }
+  }
 
-<div class="demo-ribbon">Interactive demo &middot; sample data for a fictional restaurant &middot; every number below updates live as you click</div>
+</style>
+</head>
+<body>
+<div class="demo-ribbon">Offline demo &middot; Fictional restaurant &middot; Reload to reset</div>
 
 <header class="top">
   <div class="top-row">
@@ -290,36 +446,58 @@
     </span>
     <span class="rest-name">Harvest &amp; Rye &middot; Bar + Kitchen</span>
     <div class="top-actions">
-      <button class="ghost-btn" id="pitchBtn" aria-pressed="false" title="Show talking points for each screen">Pitch notes</button>
-      <button class="ghost-btn" id="themeBtn" title="Toggle light/dark">Theme</button>
-      <button class="ghost-btn" id="resetBtn" title="Restore original demo data">↺ Reset</button>
+      <button class="ghost-btn" id="pitchBtn" aria-pressed="false" title="Show a guide for each screen">Guide</button>
+      <button class="ghost-btn" id="themeBtn" title="Toggle light/dark" aria-label="Toggle light or dark theme">Theme</button>
+      <button class="ghost-btn" id="resetBtn" title="Restore original demo data">Reset</button>
     </div>
   </div>
-  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <nav class="tabs" role="tablist" aria-label="Restaurant views" id="tabs"></nav>
 </header>
 
 <main>
+  <h1 class="sr-only">OnPar &middot; Harvest &amp; Rye restaurant operations</h1>
   <!-- ============ DASHBOARD ============ -->
-  <section id="view-dashboard" role="tabpanel">
-    <div class="pitch-note"><b>Open here.</b> Ask: &ldquo;How are you tracking inventory today &mdash; clipboard and a spreadsheet?&rdquo; Then point at the savings tile: OnPar pays for itself if it rescues <i>one</i> case of protein a month.</div>
-    <h2>Good afternoon 👋</h2>
-    <p class="sub">Here's what needs your attention at Harvest &amp; Rye today.</p>
+  <section id="view-dashboard" role="tabpanel" tabindex="0">
+<div class="pitch-note"><b>Tonight’s prep.</b> Review one produce delivery, mark the draft sent and receive the items. Compare the prep sheet with the kitchen count.</div>
+    <div class="shift">
+      <div class="brief">
+        <svg class="sprig" viewBox="0 0 210 260" fill="none" stroke="currentColor" aria-hidden="true">
+          <defs>
+            <g id="basil-leaf" stroke-linecap="round">
+              <path d="M0 0C-30 -3 -45 -55 -7 -99C-2 -105 0 -114 0 -114C19 -90 33 -74 34 -50Q36 -10 0 0ZM0 8Q8 -35 0 -107" stroke-width="2"/>
+              <path d="M3 -10Q-19 -19 -23 -37M3 -19Q24 -30 29 -49M4 -30Q-20 -36 -24 -59M4 -43Q19 -52 23 -68M4 -55Q-9 -60 -16 -76M3 -64Q14 -70 13 -83M2 -79Q-6 -83 -6 -93"/>
+            </g>
+          </defs>
+          <path d="M32 276Q100 170 112 81M72 208Q123 168 144 164M84 169Q80 141 56 118M102 132Q123 113 137 112" stroke-width="3"/>
+          <use href="#basil-leaf" transform="translate(108 100) rotate(-14) scale(.88)"/>
+          <use href="#basil-leaf" transform="translate(75 143) rotate(-41) scale(.95)"/>
+          <use href="#basil-leaf" transform="translate(125 118) rotate(45) scale(.84)"/>
+          <use href="#basil-leaf" transform="translate(121 177) rotate(73) scale(.87)"/>
+          <use href="#basil-leaf" transform="translate(73 209) rotate(-67) scale(.71)"/>
+        </svg>
+        <div class="eyebrow">Harvest &amp; Rye &nbsp;/&nbsp; Available tonight</div>
+        <h2 id="pizzaCount"></h2>
+        <p id="pizzaNote"></p>
+        <div id="pizzaActions"></div>
+      </div>
+      <div class="sheet">
+        <h3>Margherita prep sheet</h3>
+        <table>
+          <thead><tr><th>Ingredient</th><th class="num">On hand</th><th class="num">Pizzas</th></tr></thead>
+          <tbody id="pizzaRows"></tbody>
+        </table>
+      </div>
+    </div>
     <div class="grid kpis" id="kpiRow"></div>
-    <div style="height:14px"></div>
-    <div class="grid two-col">
+    <div class="grid two-col" style="margin-bottom:14px">
       <div class="card">
-        <h3>Food budget &mdash; July</h3>
+        <h3>Food purchases this month</h3>
         <div class="kpi-val" id="budgetVal"></div>
         <div class="margin-bar" style="height:8px;margin-top:10px"><i id="budgetBar" style="width:0%"></i></div>
         <div class="kpi-sub" id="budgetSub"></div>
       </div>
-      <div class="card">
-        <h3>Estimated savings this month</h3>
-        <div class="kpi-val" style="color:var(--brand-ink)" id="savingsVal"></div>
-        <div class="kpi-sub">From catching low stock early, rescuing expiring items, and waste reduction.</div>
-      </div>
+      <div class="card" id="pipeline"></div>
     </div>
-    <div style="height:14px"></div>
     <div class="grid two-col">
       <div class="card">
         <h3>Waste cost &mdash; last 21 days</h3>
@@ -338,18 +516,18 @@
   </section>
 
   <!-- ============ INVENTORY ============ -->
-  <section id="view-inventory" role="tabpanel" hidden>
-    <div class="pitch-note"><b>The daily driver.</b> Counts happen on a phone in the walk-in &mdash; tap the steppers and watch Low Stock update everywhere, live. Par levels mean the system knows when to reorder before you run out mid-service. CSV import gets an existing spreadsheet in within minutes.</div>
+  <section id="view-inventory" role="tabpanel" tabindex="0" hidden>
+    <div class="pitch-note"><b>Count the walk-in.</b> Change the basil count, then check how many Margherita pizzas you can make on the Dashboard.</div>
     <h2>Inventory</h2>
     <p class="sub" id="invSub"></p>
     <div class="card">
       <div style="display:flex; gap:10px; margin-bottom:12px; flex-wrap:wrap">
-        <input id="invSearch" placeholder="Search items&hellip;" style="flex:1; min-width:160px; padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); font:inherit">
-        <select id="invFilter" style="padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); font:inherit">
+        <input id="invSearch" aria-label="Search inventory" type="search" placeholder="Search items&hellip;" style="flex:1; min-width:160px; padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); font:inherit">
+        <select id="invFilter" aria-label="Filter inventory by category" style="padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); font:inherit">
           <option value="">All categories</option>
         </select>
-        <button class="btn small outline" onclick="toast('In the full app this imports your existing sheet — 500 rows in one go')">Import CSV</button>
-        <button class="btn small" onclick="toast('Add-item form opens here in the full app (with barcode lookup)')">+ Add item</button>
+        <button class="btn small outline" id="lowOnly" aria-pressed="false">Low stock only</button>
+        <button class="btn small" data-jump="purchasing">Review orders &rarr;</button>
       </div>
       <div class="tbl-wrap">
         <table>
@@ -361,17 +539,17 @@
   </section>
 
   <!-- ============ WASTE ============ -->
-  <section id="view-waste" role="tabpanel" hidden>
-    <div class="pitch-note"><b>The money slide.</b> Restaurants throw away 4&ndash;10% of what they buy. Log waste in ten seconds at the bin &mdash; then it shows up in dollars, by ingredient, by reason. Try logging one below and watch the numbers move.</div>
+  <section id="view-waste" role="tabpanel" tabindex="0" hidden>
+    <div class="pitch-note"><b>Account for spoilage.</b> Log some basil and check the impact on stock and pizza servings.</div>
     <h2>Waste tracking</h2>
-    <p class="sub">Every entry becomes a dollar figure your P&amp;L can see.</p>
+    <p class="sub">Log a sample loss to update stock and waste cost.</p>
     <div class="grid kpis" id="wasteKpis"></div>
     <div style="height:14px"></div>
     <div class="card">
       <h3>Log waste</h3>
       <div class="frm">
         <div><label for="wItem">Item</label><select id="wItem"></select></div>
-        <div><label for="wQty">Qty</label><input id="wQty" type="number" min="0.1" step="0.1" value="1"></div>
+        <div><label for="wQty">Qty</label><input id="wQty" type="number" min="0.01" step="0.01" value="1" required></div>
         <div><label for="wReason">Reason</label>
           <select id="wReason">
             <option>Spoiled</option><option>Over-prepped</option><option>Plate waste</option><option>Trim waste</option><option>Dropped / damaged</option>
@@ -383,14 +561,14 @@
     <div style="height:14px"></div>
     <div class="grid two-col">
       <div class="card">
-        <h3>vs. industry benchmark</h3>
+        <h3>Waste as a share of purchases</h3>
         <div class="bench">
           <div style="font-size:13.5px" id="benchLabel"></div>
           <div class="bench-track"><div class="bench-mark" id="benchMark"></div></div>
-          <div class="bench-scale"><span>0%</span><span>4% &mdash; best in class</span><span>10%+ &mdash; industry high</span></div>
+          <div class="bench-scale"><span>0%</span><span>4% target</span><span>12%+</span></div>
         </div>
         <div style="height:16px"></div>
-        <h3>Top waste this month</h3>
+        <h3>Sample waste history</h3>
         <div class="tbl-wrap"><table>
           <thead><tr><th>Item</th><th>Main reason</th><th class="num">Cost</th></tr></thead>
           <tbody id="topWaste"></tbody>
@@ -404,59 +582,48 @@
   </section>
 
   <!-- ============ PURCHASING ============ -->
-  <section id="view-purchasing" role="tabpanel" hidden>
-    <div class="pitch-note"><b>One tap to reorder.</b> OnPar already knows what's below par. Hit &ldquo;Generate purchase orders&rdquo; &mdash; it drafts POs grouped by supplier with suggested quantities. No more Sunday-night texting five sales reps.</div>
-    <h2>Purchasing</h2>
-    <p class="sub" id="poSub"></p>
-    <div class="card">
-      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap">
-        <div>
-          <h3 style="margin:0">Suggested reorder</h3>
-          <div class="kpi-sub" id="suggestSub"></div>
-        </div>
-        <button class="btn" id="genPo" style="margin-left:auto">Generate purchase orders</button>
-      </div>
-      <div class="tbl-wrap" style="margin-top:10px"><table>
-        <thead><tr><th>Item</th><th>Supplier</th><th class="num">On hand</th><th class="num">Par</th><th class="num">Suggested</th><th class="num">Est. cost</th></tr></thead>
-        <tbody id="suggestBody"></tbody>
-      </table></div>
+  <section id="view-purchasing" role="tabpanel" tabindex="0" hidden>
+    <div class="pitch-note"><b>Compare two baskets.</b> Try ordering just basil, then add tomatoes. See how many pizzas each order buys you before committing to a draft.</div>
+    <div class="section-head">
+      <div><h2>Purchasing</h2><p class="sub" id="poSub"></p></div>
+      <button class="btn outline" id="genPo">Draft all selected</button>
     </div>
-    <div style="height:14px"></div>
+    <p class="sub" id="suggestSub"></p>
     <div class="grid" id="poList"></div>
   </section>
 
   <!-- ============ RECIPES ============ -->
-  <section id="view-recipes" role="tabpanel" hidden>
-    <div class="pitch-note"><b>Plate costs, live.</b> Every recipe is costed from today's ingredient prices &mdash; margins update when a supplier raises prices. Point out Steak Frites running under the 65% target, and the &ldquo;servings left&rdquo; count driven by real stock.</div>
+  <section id="view-recipes" role="tabpanel" tabindex="0" hidden>
+    <div class="pitch-note"><b>Check the constraint.</b> Compare the stock and recipe amounts. The first ingredient to run out determines available servings.</div>
     <h2>Recipes &amp; plate costs</h2>
-    <p class="sub">Margins computed from current ingredient prices and live stock.</p>
+    <p class="sub">Plate costs use current ingredient prices. The margin is what remains of the menu price before labor and overhead. Servings are per dish.</p>
     <div class="grid recipe-grid" id="recipeGrid"></div>
   </section>
 
   <!-- ============ INSIGHTS ============ -->
-  <section id="view-insights" role="tabpanel" hidden>
-    <div class="pitch-note"><b>The brain.</b> Forecasting from sell-through, supplier price watch, expiry rescue, par tuning. Each card is a concrete action with a dollar figure attached &mdash; hit Apply on one.</div>
+  <section id="view-insights" role="tabpanel" tabindex="0" hidden>
+    <div class="pitch-note"><b>Test a special.</b> Send the salmon special to Kitchen, then lower the basil count in Inventory. See how many portions you can still serve.</div>
     <h2>Insights</h2>
-    <p class="sub" id="insightSub"></p>
+    <p class="sub">Try a change in this sample restaurant. Check the effect in Purchasing, Recipes or Kitchen.</p>
     <div class="grid" id="insightList" style="gap:10px"></div>
   </section>
 
   <!-- ============ ROI ============ -->
-  <section id="view-roi" role="tabpanel" hidden>
-    <div class="pitch-note"><b>Close here.</b> Ask their monthly food spend and type it in while they watch. The defaults are deliberately conservative &mdash; even at half these assumptions, Starter pays for itself in the first week. Then: &ldquo;Want me to set up your free trial right now?&rdquo;</div>
-    <h2>What OnPar is worth to <em>your</em> restaurant</h2>
-    <p class="sub">Put in your real numbers &mdash; the math updates live. Assumptions are on the conservative end on purpose.</p>
+  <section id="view-roi" role="tabpanel" tabindex="0" hidden>
+    <div class="pitch-note"><b>Try a scenario.</b> Set counting hours to zero to compare the food savings alone with the plan cost.</div>
+    <h2>Illustrative savings calculator</h2>
+    <p class="sub">Try your own monthly purchases and waste rate. This estimate uses the inputs below, separate from the sample restaurant.</p>
     <div class="grid two-col">
       <div class="card">
         <h3>Your restaurant</h3>
         <div class="roi-field">
           <label for="roiSpend">Monthly food &amp; beverage purchases</label>
-          <input type="number" id="roiSpend" value="32000" min="1000" step="1000">
+          <input type="number" id="roiSpend" value="32000" min="0" step="0.01" required>
         </div>
         <div class="roi-field">
           <label for="roiWaste">Current waste rate <output id="roiWasteOut">7%</output></label>
           <input type="range" id="roiWaste" min="2" max="15" step="0.5" value="7">
-          <div class="kpi-sub">Industry average is 4&ndash;10% of purchases. Most independents who aren't measuring sit near 7%.</div>
+          <div class="kpi-sub">Share of purchases discarded, by cost.</div>
         </div>
         <div class="roi-field">
           <label for="roiHrs">Hours/week spent counting &amp; ordering <output id="roiHrsOut">5 hrs</output></label>
@@ -464,30 +631,30 @@
         </div>
         <div class="roi-field">
           <label for="roiWage">Who does it &mdash; hourly cost</label>
-          <input type="number" id="roiWage" value="18" min="8" step="1">
+          <input type="number" id="roiWage" value="18" min="0" step="0.01" required>
         </div>
       </div>
       <div class="card">
         <h3>The math</h3>
-        <div id="roiRows"></div>
+        <div id="roiRows" aria-live="polite"></div>
         <div class="roi-hero">
           <div class="n" id="roiTotal"></div>
-          <div class="c">estimated back in your pocket, per year</div>
+          <div class="c">illustrative annual benefit before plan costs</div>
         </div>
         <div class="roi-row" style="border-top:1px solid var(--grid)">
           <span>OnPar Starter, billed monthly</span><span class="v">$948 / yr</span>
         </div>
-        <div class="roi-row"><span>Payback</span><span class="v" id="roiPayback" style="color:var(--brand-ink)"></span></div>
+        <div class="roi-row"><span>Time to cover the yearly price</span><span class="v" id="roiPayback" style="color:var(--brand-ink)"></span></div>
       </div>
     </div>
-    <p class="kpi-sub" style="margin-top:12px">Assumes OnPar helps you recover 25% of current waste (users measuring waste typically cut it 30&ndash;50%) and halves time spent on counts &amp; ordering. Estimates, not guarantees &mdash; that's why the first 14 days are free.</p>
+    <p class="kpi-sub" style="margin-top:12px">Assumes a 25% reduction in waste cost and 50% less time counting and ordering. Time saved is valued at the stated wage and may not reduce payroll.</p>
   </section>
 
   <!-- ============ KITCHEN ============ -->
-  <section id="view-kitchen" role="tabpanel" hidden>
-    <div class="pitch-note"><b>For the line.</b> Mount a $120 tablet by the pass &mdash; this screen auto-refreshes every 60 seconds. The kitchen sees what to use first and what's nearly out before service, not after the 86.</div>
+  <section id="view-kitchen" role="tabpanel" tabindex="0" hidden>
+    <div class="pitch-note"><b>Check the line.</b> Confirm the pizza count after a delivery. Older ingredients still need to be used first.</div>
     <h2>Kitchen display</h2>
-    <p class="sub">Glanceable, always-on, made for a wall-mounted tablet. (Deliberately dark &mdash; it lives in a dim kitchen.)</p>
+    <p class="sub">Servings use the current count for each dish independently. Shared ingredients can only be used once.</p>
     <div class="kitchen">
       <div class="k-special" id="kSpecial" style="display:none"></div>
       <div class="k-top">
@@ -497,6 +664,7 @@
         </div>
         <div class="clock" id="kClock"></div>
       </div>
+      <div id="kPizza"></div>
       <div class="k-cols">
         <div>
           <h3 style="margin-bottom:10px">⏱ Use first</h3>
@@ -511,17 +679,18 @@
         <h3 style="margin-bottom:10px">🚫 86 risk tonight &mdash; dishes</h3>
         <div id="k86"></div>
       </div>
-      <div class="k-note">Auto-refreshes every 60s &middot; live from tonight's counts</div>
+      <div class="k-note">Sample counts in this tab &middot; Clock refreshes every 30 seconds</div>
     </div>
   </section>
 
   <div class="footer-pitch">
-    OnPar &middot; Free up to 50 items &middot; Starter $79/mo &middot; Professional $149/mo &middot; Founding restaurants lock $29/mo &middot; 14-day free trial, no card
+    Sample plans &middot; Free up to 50 items &middot; Starter $79/mo &middot; Professional $149/mo &middot; Founding restaurants lock $29/mo &middot; 14-day free trial, no card
   </div>
 </main>
 
 <div id="tip" role="presentation"></div>
-<div id="toasts"></div>
+<div id="toasts" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="selectionStatus" class="sr-only" role="status"></div>
 
 <script>
 'use strict';
@@ -575,89 +744,177 @@ let wasteEvents = [
   { item:'Roma Tomatoes', qty:3, unit:'lbs', reason:'Spoiled', cost:6.60, when:'Tue, 8:15 AM' },
 ];
 let monthWaste = 412; // $ this month before today's logging
-const monthPurchases = 12140;
-const monthlyBudget = 12000, budgetSpent = 8420;
+const monthlyBudget = 12000, openingPurchases = 8420;
 
-let kitchenSpecial = null;
-let insights = [
-  { tone:'', icon:'📉', title:'Order 20% less romaine on Fridays', impact:'Save ~$34/mo', fx:'romaine',
-    body:'4-week sell-through shows Friday deliveries consistently outlast demand — 2.1 heads spoil per week on average.', done:false },
-  { tone:'crit', icon:'⏱', title:'8 lbs of salmon expires in 2 days', impact:'Rescue ~$92', fx:'salmon',
-    body:'Run a salmon special tonight and tomorrow. At current pace, 8 lbs won’t move before expiry. Applying posts it to the kitchen display.', done:false },
-  { tone:'warn', icon:'💲', title:'Chicken breast up 9% at Valley Meats', impact:'Save ~$28/mo', fx:'chicken',
-    body:'Valley Meats is $3.85/lb vs a 90-day average of $3.53. Ocean Catch quotes $3.62 for the same spec. Applying switches the supplier — watch Chicken Alfredo’s margin on the Recipes tab.', done:false },
-  { tone:'warn', icon:'🍽', title:'Steak Frites margin is 55% — menu average is 71%', impact:'+$4/plate', fx:'steak',
-    body:'NY Strip price increases pushed plate cost to $15.29. Reprice to $38 and move to the 12 oz cut. Applying does both — watch the margin bar fix itself on the Recipes tab.', done:false },
-  { tone:'', icon:'📦', title:'Butter par level looks high', impact:'Free up ~$45', fx:'butter',
-    body:'On-hand covers 9 days at current usage. Dropping par from 8 to 5 lbs frees cash without risk.', done:false },
-];
-const INSIGHT_FX = {
-  romaine: () => { items.find(i => i.id === 2).par = 5; return 'Romaine par updated 6 → 5 heads — order suggestions adjusted'; },
-  salmon:  () => { kitchenSpecial = '⭐ TONIGHT: Pan-Seared Salmon special — move 8 lbs by tomorrow'; return 'Salmon special posted to the kitchen display'; },
-  chicken: () => { const it = items.find(i => i.id === 9); it.price = 3.62; it.sup = 'oc'; return 'Switched chicken to Ocean Catch at $3.62/lb — recipe margins updated'; },
-  steak:   () => { const r = recipes.find(x => x.name === 'Steak Frites'); r.price = 38; r.ings.find(g => g[0] === 11)[1] = 0.75; return 'Steak Frites: $38 + 12 oz cut — margin back above target'; },
-  butter:  () => { items.find(i => i.id === 16).par = 5; return 'Butter par updated 8 → 5 lbs'; },
-};
-
-let pos = [
-  { id:'PO-1042', sup:'Ocean Catch Seafood', status:'Sent', when:'Yesterday', lines:[['Gulf Shrimp 16/20','16 lbs',156.00],['Atlantic Salmon','2.65 lbs',30.50]], total:186.50 },
-  { id:'PO-1041', sup:'Valley Meats Co', status:'Received', when:'Last week', lines:[['Chicken Breast','40 lbs',154.00],['Ground Beef 80/20','30 lbs',138.00],['NY Strip Steak','10 lbs',139.00]], total:431.00 },
+const pos = [
+{ id:'PO-1042', sup:'oc', status:'Sent', when:'Yesterday', lines:[
+    {id:8, qty:16, cost:156}, {id:7, qty:2.65, cost:30.50}
+  ] },
+  { id:'PO-1041', sup:'vm', status:'Received', when:'Last week', lines:[
+    {id:9, qty:40, cost:154}, {id:10, qty:30, cost:138}, {id:11, qty:10, cost:139}
+  ] },
 ];
 let poCounter = 1043;
+const pizzaRecipe = recipes.find(r => r.name === 'Margherita Pizza');
+const itemById = id => items.find(i => i.id === id);
+const hundredths = value => Math.round(value * 100);
+const addQty = (a, b) => (hundredths(a) + hundredths(b)) / 100;
+const lineCost = (qty, price) => Math.round(hundredths(qty) * hundredths(price) / 100) / 100;
+const orderTotal = lines => lines.reduce((sum, line) => sum + hundredths(line.cost), 0) / 100;
+const openOrders = () => pos.filter(po => po.status !== 'Received');
+const receivedSpend = () => orderTotal(pos.filter(po => po.receipt).flatMap(po => po.lines));
+const purchasedThisMonth = () => openingPurchases + receivedSpend();
 
+// Only the opening lot has a known expiry. Draw it down first. A delivery
+// increases the count without inheriting the date of the old lot.
+items.forEach(item => item.useFirst = item.qty);
+function changeCount(item, delta) {
+  item.qty = Math.max(0, addQty(item.qty, delta));
+  if (delta < 0) item.useFirst = Math.max(0, addQty(item.useFirst, delta));
+}
+
+// Whole servings from a single dish. Integer hundredths keep 0.6 / 0.2 at 3.
+function capacity(recipe, delivery = []) {
+  const rows = recipe.ings.map(([id, portion]) => {
+    const item = itemById(id);
+    const extra = delivery.find(line => line.id === id)?.qty ?? 0;
+    const count = Math.floor(hundredths(addQty(item.qty, extra)) / hundredths(portion));
+    return {item, portion, count};
+  });
+  rows.sort((a, b) => a.count - b.count);
+  return { ...rows[0], rows };
+}
+const limits = cap => cap.rows.filter(row => row.count === cap.count).map(row => row.item.name);
 /* ================= helpers ================= */
 const $ = (s) => document.querySelector(s);
-const fmt$ = (n) => '$' + n.toLocaleString('en-US', { maximumFractionDigits: n >= 1000 ? 0 : 2, minimumFractionDigits: n >= 1000 ? 0 : 2 });
+const currency = {style:'currency', currency:'USD'};
+const fmt$ = new Intl.NumberFormat('en-US', currency).format;
+const portionCost = new Intl.NumberFormat('en-US', {...currency, maximumFractionDigits:4}).format;
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const lowItems = () => items.filter(i => i.qty <= i.par);
-const expItems = () => items.filter(i => i.exp !== null && i.exp <= 3 && i.qty > 0);
+const expItems = () => items.filter(i => i.exp !== null && i.exp <= 3 && i.useFirst > 0);
 const totalValue = () => items.reduce((s, i) => s + i.qty * i.price, 0);
 
 function toast(msg) {
   const t = document.createElement('div');
   t.className = 'toast'; t.textContent = msg;
-  $('#toasts').appendChild(t);
+  $('#toasts').replaceChildren(t);
   setTimeout(() => t.remove(), 2600);
 }
 
 /* ================= tabs ================= */
 const TABS = [
   ['dashboard','Dashboard'], ['inventory','Inventory'], ['waste','Waste'],
-  ['purchasing','Purchasing'], ['recipes','Recipes'], ['insights','Insights ✨'], ['roi','ROI'], ['kitchen','Kitchen display'],
+  ['purchasing','Purchasing'], ['recipes','Recipes'], ['insights','Insights'], ['roi','ROI'], ['kitchen','Kitchen'],
 ];
 let activeTab = 'dashboard';
+const tabs = $('#tabs');
+tabs.innerHTML = TABS.map(([id, label]) =>
+  `<button class="tab" id="tab-${id}" role="tab" aria-controls="view-${id}" data-tab="${id}">${label}</button>`).join('');
+
 function renderTabs() {
-  $('#tabs').innerHTML = TABS.map(([id, label]) =>
-    `<button class="tab" role="tab" aria-selected="${id === activeTab}" data-tab="${id}">${label}</button>`).join('');
+  TABS.forEach(([id]) => {
+    const tab = $('#tab-' + id);
+    const panel = $('#view-' + id);
+    tab.tabIndex = id === activeTab ? 0 : -1;
+    tab.setAttribute('aria-selected', id === activeTab);
+    panel.setAttribute('aria-labelledby', tab.id);
+    panel.hidden = id !== activeTab;
+  });
 }
-document.addEventListener('click', (e) => {
-  const tb = e.target.closest('[data-tab]');
-  if (tb) { activeTab = tb.dataset.tab; renderAll(); window.scrollTo({ top: 0 }); }
+
+function showView(id, fromTab = false) {
+  activeTab = id;
+  $('#toasts').replaceChildren();
+  hideTip();
+  renderAll();
+  $(fromTab ? '#tab-' + id : '#view-' + id).focus({preventScroll:true});
+  window.scrollTo({top:0});
+}
+
+tabs.addEventListener('keydown', e => {
+  const index = TABS.findIndex(([id]) => id === activeTab);
+  const target = {
+    ArrowLeft:(index + TABS.length - 1) % TABS.length,
+    ArrowRight:(index + 1) % TABS.length, Home:0, End:TABS.length - 1,
+  }[e.key];
+  if (target === undefined) return;
+  e.preventDefault();
+  showView(TABS[target][0], true);
 });
 
+document.addEventListener('click', e => {
+  const tab = e.target.closest('[data-tab]');
+  const jump = e.target.closest('[data-jump]');
+  if (tab) showView(tab.dataset.tab, true);
+  if (jump) {
+    if (jump.dataset.order) firstOrder = jump.dataset.order;
+    showView(jump.dataset.jump);
+  }
+});
 /* ================= dashboard ================= */
 function renderDashboard() {
+  const pizza = capacity(pizzaRecipe);
+  const orders = openOrders().filter(po => po.sup === 'ff');
+  const [produce] = orders;
+  const basket = suggested().filter(line => line.sup === 'ff');
+  const lines = produce ? orders.flatMap(po => po.lines) : basket.filter(selected);
+  const after = capacity(pizzaRecipe, lines);
+  const latest = pos.find(po => po.sup === 'ff' && po.receipt);
+
+  $('#pizzaCount').textContent = `${pizza.count} Margherita pizza${pizza.count === 1 ? '' : 's'}`;
+  const first = limits(pizza);
+  let note = first.length > 1 ? `Ingredients at the limit · ${first.join(', ')}.` : `${pizza.item.name} runs out first.`;
+  if (after.count > pizza.count) {
+    const plan = orders.length > 1
+      ? `The ${orders.length} open produce orders (${fmt$(orderTotal(lines))} total)`
+      : `The ${fmt$(orderTotal(lines))} produce order`;
+    note += ` ${plan} would cover ${after.count} pizza${after.count === 1 ? '' : 's'} in all.`;
+    note += !produce && lines.some(line => line.id === 2)
+      ? ' Try leaving out the lettuce.'
+      : ` Next limit · ${limits(after).join(', ')}.`;
+  } else if (latest) {
+    note += ` ${latest.id} received · ${fmt$(orderTotal(latest.lines))} added to purchases.`;
+  } else if (first.length === 1) {
+    note += ` Each pizza takes ${pizza.portion} ${pizza.item.unit} of it. Check your quantities before service.`;
+  }
+  $('#pizzaNote').textContent = note;
+  const review = orders.length > 1 ? 'View produce orders'
+    : produce ? `View ${produce.status.toLowerCase()} order` : 'Review produce order';
+  $('#pizzaActions').innerHTML = produce || lines.length || (!latest && basket.length)
+    ? `<button class="btn" data-jump="purchasing" data-order="${produce?.id ?? 'ff'}">${review} &rarr;</button>`
+    : '<button class="btn" data-jump="kitchen">Check the kitchen &rarr;</button>';
+  $('#pizzaRows').innerHTML = pizza.rows.map(({item, count}) =>
+    `<tr class="${count === pizza.count ? 'limit' : ''}"><td>${esc(item.name)}</td>
+      <td class="num">${item.qty} ${esc(item.unit)}</td><td class="num">${count}</td></tr>`).join('');
+
   const low = lowItems().length, exp = expItems().length;
   $('#kpiRow').innerHTML = `
-    <div class="card"><h3>Low stock</h3><div class="kpi-val">${low}</div>
-      <div class="kpi-flag ${low ? 'warn' : 'good'}">${low ? '⚠ below par — reorder' : '✓ all above par'}</div></div>
-    <div class="card"><h3>Expiring soon</h3><div class="kpi-val">${exp}</div>
-      <div class="kpi-flag ${exp ? 'crit' : 'good'}">${exp ? '⏱ within 3 days' : '✓ nothing at risk'}</div></div>
-    <div class="card"><h3>Total items</h3><div class="kpi-val">${items.length}</div>
-      <div class="kpi-sub">across ${new Set(items.map(i => i.cat)).size} categories</div></div>
-    <div class="card"><h3>Inventory value</h3><div class="kpi-val">${fmt$(totalValue())}</div>
-      <div class="kpi-sub">on hand right now</div></div>`;
+    <div><h3>Low stock</h3><strong>${low}</strong>
+      <span class="kpi-flag ${low ? 'warn' : 'good'}">${low ? 'At or below par' : 'Above par'}</span></div>
+    <div><h3>Expiring soon</h3><strong>${exp}</strong>
+      <span class="kpi-flag ${exp ? 'crit' : 'good'}">Within 3 days</span></div>
+    <div><h3>Total items</h3><strong>${items.length}</strong>
+      <span class="kpi-sub">${new Set(items.map(i => i.cat)).size} categories</span></div>
+    <div><h3>Inventory value</h3><strong>${fmt$(totalValue())}</strong>
+      <span class="kpi-sub">At current prices</span></div>`;
 
-  $('#budgetVal').textContent = fmt$(budgetSpent);
-  const pct = Math.round(budgetSpent / monthlyBudget * 100);
-  $('#budgetBar').style.width = pct + '%';
+  const spent = purchasedThisMonth();
+  const pct = Math.round(spent / monthlyBudget * 100);
+  $('#budgetVal').textContent = fmt$(spent);
+  $('#budgetBar').style.width = Math.min(pct,100) + '%';
   $('#budgetBar').className = pct > 90 ? 'low' : '';
-  $('#budgetSub').textContent = `${pct}% of ${fmt$(monthlyBudget)} budget · day 14 of 31 — on pace`;
-  $('#savingsVal').textContent = fmt$(486);
+  $('#budgetSub').textContent = `${pct}% of ${fmt$(monthlyBudget)} budget · includes ${fmt$(receivedSpend())} received this session`;
 
+  const open = openOrders();
+  const drafts = open.filter(po => po.status === 'Draft').length;
+  $('#pipeline').innerHTML = `<div>
+    <h3>Open orders</h3><div class="kpi-val">${fmt$(orderTotal(open.flatMap(po => po.lines)))}</div>
+    <div class="kpi-sub">${drafts} draft · ${open.length - drafts} sent</div>
+    </div><button class="btn outline" data-jump="purchasing">Purchasing &rarr;</button>`;
   const alerts = [
-    ...expItems().map(i => ({ dot: 'var(--crit)', text: `${i.name} expires in ${i.exp} day${i.exp === 1 ? '' : 's'} — ${i.qty} ${i.unit} on hand`, when: 'today' })),
-    ...lowItems().map(i => ({ dot: 'var(--warn)', text: `${i.name} below par (${i.qty} / ${i.par} ${i.unit})`, when: 'today' })),
+    ...expItems().map(i => ({ dot: 'var(--crit)', text: `${i.name} · use ${i.useFirst} ${i.unit} within ${i.exp} day${i.exp === 1 ? '' : 's'}`, when: 'today' })),
+    ...lowItems().map(i => ({ dot: 'var(--warn)', text: `${i.name} at or below par (${i.qty} / ${i.par} ${i.unit})`, when: 'today' })),
   ].slice(0, 7);
   $('#alertList').innerHTML = alerts.map(a =>
     `<div class="alert-row"><span class="alert-dot" style="background:${a.dot}"></span>${esc(a.text)}<span class="when">${a.when}</span></div>`).join('');
@@ -718,7 +975,7 @@ function drawCatBars() {
   const rows = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
   const W = 460, rowH = 26, P = { l: 78, r: 52, t: 6 };
   const H = P.t + rows.length * rowH + 6;
-  const max = rows[0][1];
+  const max = rows[0][1] || 1;
   $('#catBars').innerHTML = `
   <svg viewBox="0 0 ${W} ${H}" aria-label="Inventory value by category">
     ${rows.map(([cat, v], i) => {
@@ -737,66 +994,78 @@ function drawCatBars() {
 }
 
 /* ================= inventory ================= */
-let invQuery = '', invCat = '';
+let invQuery = '', invCat = '', lowOnly = false;
 function renderInventory() {
   const cats = [...new Set(items.map(i => i.cat))];
   const sel = $('#invFilter');
   if (sel.options.length === 1) cats.forEach(c => sel.add(new Option(c, c)));
-  const low = lowItems().length;
-  $('#invSub').textContent = `${items.length} items · ${fmt$(totalValue())} on hand · ${low} below par`;
-  const rows = items.filter(i =>
+  const rows = items.filter(i => (!lowOnly || i.qty <= i.par) &&
     (!invQuery || i.name.toLowerCase().includes(invQuery)) && (!invCat || i.cat === invCat));
+  $('#invSub').textContent = `Showing ${rows.length} of ${items.length} items · ${fmt$(totalValue())} on hand · ${lowItems().length} at or below par`;
   $('#invBody').innerHTML = rows.map(i => {
     const isLow = i.qty <= i.par;
-    const isExp = i.exp !== null && i.exp <= 3;
-    let status = '<span class="badge good">✓ OK</span>';
-    if (isLow && isExp) status = '<span class="badge crit">⏱ Low + expiring</span>';
-    else if (isLow) status = '<span class="badge warn">⚠ Low stock</span>';
-    else if (isExp) status = `<span class="badge crit">⏱ ${i.exp}d left</span>`;
+    const isExp = i.exp !== null && i.exp <= 3 && i.useFirst > 0;
+    const open = openOrders().find(po => po.lines.some(line => line.id === i.id));
     return `<tr>
       <td><b>${esc(i.name)}</b></td>
       <td><span class="badge neutral">${esc(i.cat)}</span></td>
       <td><span class="stepper">
-        <button aria-label="decrease ${esc(i.name)}" data-step="-1" data-id="${i.id}">−</button>
-        <span class="qty">${+i.qty.toFixed(1)} ${esc(i.unit)}</span>
-        <button aria-label="increase ${esc(i.name)}" data-step="1" data-id="${i.id}">+</button>
+        <button aria-label="Decrease ${esc(i.name)}" data-step="-1" data-id="${i.id}">−</button>
+        <span class="qty">${i.qty} ${esc(i.unit)}</span>
+        <button aria-label="Increase ${esc(i.name)}" data-step="1" data-id="${i.id}">+</button>
       </span></td>
-      <td class="num">${i.par}</td>
-      <td class="num">${fmt$(i.price)}</td>
-      <td>${status}</td></tr>`;
-  }).join('');
+      <td class="num"><span class="mobile-label">Par </span>${i.par}</td>
+      <td class="num">${fmt$(i.price)}<span class="mobile-label"> / unit</span></td>
+      <td>
+        ${isLow ? '<span class="badge warn">Low stock</span>' : ''}
+        ${isExp ? `<span class="badge crit">${i.useFirst} ${esc(i.unit)} · ${i.exp}d left</span>` : ''}
+        ${!isLow && !isExp ? '<span class="badge good">OK</span>' : ''}
+        ${open ? `<button class="order-link" data-jump="purchasing" data-order="${open.id}">${open.id} · ${open.status}</button>` : ''}
+      </td></tr>`;
+  }).join('') || '<tr><td colspan="6">No matches. Change the search or filters.</td></tr>';
 }
-document.addEventListener('click', (e) => {
-  const st = e.target.closest('[data-step]');
-  if (!st) return;
-  const it = items.find(i => i.id === +st.dataset.id);
-  const before = it.qty <= it.par;
-  it.qty = Math.max(0, +(it.qty + (+st.dataset.step)).toFixed(1));
-  const after = it.qty <= it.par;
-  if (!before && after) toast(`${it.name} just dropped below par — added to reorder list`);
-  renderAll();
-});
-document.addEventListener('input', (e) => {
-  if (e.target.id === 'invSearch') { invQuery = e.target.value.toLowerCase(); renderInventory(); }
-  if (e.target.id === 'invFilter') { invCat = e.target.value; renderInventory(); }
-});
 
+$('#lowOnly').addEventListener('click', () => {
+  lowOnly = !lowOnly;
+  $('#lowOnly').setAttribute('aria-pressed',lowOnly);
+  renderInventory();
+});
+$('#invBody').addEventListener('click', e => {
+  const step = e.target.closest('[data-step]');
+  if (!step) return;
+  const item = itemById(+step.dataset.id);
+  changeCount(item, +step.dataset.step);
+  renderAll();
+  const next = $(`[data-step="${step.dataset.step}"][data-id="${item.id}"]`);
+  (next || $('#lowOnly')).focus({preventScroll:Boolean(next)});
+  toast(`${item.name} · ${item.qty} ${item.unit} on hand${item.qty <= item.par ? ' · low stock' : ''}`);
+});
+$('#invSearch').addEventListener('input', e => {
+  invQuery = e.target.value.trim().toLowerCase();
+  renderInventory();
+});
+$('#invFilter').addEventListener('change', e => {
+  invCat = e.target.value;
+  renderInventory();
+});
 /* ================= waste ================= */
 function renderWaste() {
   const todays = wasteTrend[wasteTrend.length - 1];
   const total = monthWaste + todays;
-  const rate = total / monthPurchases * 100;
+  const purchased = purchasedThisMonth();
+  const rate = hundredths(total) * 100 / hundredths(purchased);
+  const rateLabel = rate < 4 && rate.toFixed(1) === '4.0' ? '&lt;4.0%' : rate.toFixed(1) + '%';
   $('#wasteKpis').innerHTML = `
-    <div class="card"><h3>Waste this month</h3><div class="kpi-val">${fmt$(total)}</div><div class="kpi-sub">of ${fmt$(monthPurchases)} purchased</div></div>
-    <div class="card"><h3>Waste rate</h3><div class="kpi-val">${rate.toFixed(1)}%</div>
-      <div class="kpi-flag ${rate < 4 ? 'good' : 'warn'}">${rate < 4 ? '✓ beating industry best (4%)' : '⚠ industry avg is 4–10%'}</div></div>
+    <div class="card"><h3>Waste this month</h3><div class="kpi-val">${fmt$(total)}</div><div class="kpi-sub">of ${fmt$(purchased)} purchased</div></div>
+    <div class="card"><h3>Waste rate</h3><div class="kpi-val">${rateLabel}</div>
+      <div class="kpi-flag ${rate < 4 ? 'good' : 'warn'}">${rate < 4 ? 'Under the 4% target' : 'At or above the 4% target'}</div></div>
     <div class="card"><h3>Today</h3><div class="kpi-val">${fmt$(todays)}</div><div class="kpi-sub">logged so far — try adding one below</div></div>
-    <div class="card"><h3>Top reason</h3><div class="kpi-val" style="font-size:19px">Spoilage</div><div class="kpi-sub">48% of waste cost — ordering fix, not a kitchen fix</div></div>`;
+    <div class="card"><h3>Sample history</h3><div class="kpi-val" style="font-size:19px">Spoilage</div><div class="kpi-sub">48% of prior waste cost</div></div>`;
 
   const sel = $('#wItem');
   if (!sel.options.length) items.forEach(i => sel.add(new Option(`${i.name} (${i.unit})`, i.id)));
 
-  $('#benchLabel').innerHTML = `Harvest &amp; Rye: <b>${rate.toFixed(1)}%</b> — industry average is 4–10% of purchases`;
+  $('#benchLabel').innerHTML = `Harvest &amp; Rye · <b>${rateLabel}</b> · 4% sample target`;
   $('#benchMark').style.left = `calc(${Math.min(100, rate / 12 * 100).toFixed(1)}% - 2px)`;
 
   $('#topWaste').innerHTML = [
@@ -812,71 +1081,205 @@ function renderWaste() {
 document.addEventListener('click', (e) => {
   if (e.target.id !== 'wLog') return;
   const it = items.find(i => i.id === +$('#wItem').value);
-  const qty = Math.max(.1, +$('#wQty').value || 1);
-  const cost = +(qty * it.price).toFixed(2);
+  const qtyField = $('#wQty');
+  if (!qtyField.reportValidity()) return;
+  const qty = qtyField.valueAsNumber;
+  if (qty > it.qty) {
+    qtyField.focus();
+    return toast('Only ' + it.qty + ' ' + it.unit + ' of ' + it.name + ' on hand');
+  }
+  const cost = lineCost(qty, it.price);
   wasteEvents.unshift({ item: it.name, qty, unit: it.unit, reason: $('#wReason').value, cost, when: 'Just now' });
   wasteTrend[wasteTrend.length - 1] = +(wasteTrend[wasteTrend.length - 1] + cost).toFixed(2);
-  it.qty = Math.max(0, +(it.qty - qty).toFixed(1));
+  changeCount(it, -qty);
   toast(`Logged ${qty} ${it.unit} of ${it.name} — ${fmt$(cost)} tracked`);
   renderAll();
 });
 
 /* ================= purchasing ================= */
-function suggested() {
-  return lowItems().map(i => ({ ...i, order: +(i.max - i.qty).toFixed(1), cost: +((i.max - i.qty) * i.price).toFixed(2) }));
-}
-function renderPurchasing() {
-  const sug = suggested();
-  $('#poSub').textContent = `${pos.length} purchase orders · ${sug.length} items awaiting reorder`;
-  $('#suggestSub').textContent = sug.length
-    ? `${sug.length} items below par across ${new Set(sug.map(s => s.sup)).size} suppliers — est. ${fmt$(sug.reduce((s, x) => s + x.cost, 0))}`
-    : 'Nothing below par right now — bump some counts down in Inventory to see this fill up.';
-  $('#suggestBody').innerHTML = sug.map(s => `<tr>
-    <td><b>${esc(s.name)}</b></td><td>${suppliers[s.sup]}</td>
-    <td class="num">${+s.qty.toFixed(1)} ${esc(s.unit)}</td><td class="num">${s.par}</td>
-    <td class="num"><b>${s.order} ${esc(s.unit)}</b></td><td class="num">${fmt$(s.cost)}</td></tr>`).join('')
-    || '<tr><td colspan="6" style="color:var(--muted)">All items at or above par ✓</td></tr>';
+let firstOrder = '';
+const omitted = new Set();
+const selected = line => !omitted.has(line.id);
 
-  $('#poList').innerHTML = pos.map((po, idx) => {
-    const chip = po.status === 'Draft' ? 'warn' : po.status === 'Sent' ? 'neutral' : 'good';
-    return `<div class="card po">
-      <div class="po-head">
-        <b>${po.id}</b><span class="badge neutral">${esc(po.sup)}</span>
-        <span class="badge ${chip}">${po.status}</span><span class="kpi-sub">${po.when}</span>
-        <span class="total">${fmt$(po.total)}</span>
-        ${po.status === 'Draft' ? `<button class="btn small" data-send="${idx}">Mark as sent</button>` : ''}
-      </div>
-      <div class="tbl-wrap"><table><tbody>
-        ${po.lines.map(l => `<tr><td>${esc(l[0])}</td><td class="num">${esc(l[1])}</td><td class="num">${fmt$(l[2])}</td></tr>`).join('')}
-      </tbody></table></div></div>`;
-  }).join('');
+function suggested() {
+  // Reserve an item once across drafts and sent orders, even if its supplier
+  // later changes. Fresh counts are considered again after receipt or discard.
+  const reserved = new Set(openOrders().flatMap(po => po.lines.map(line => line.id)));
+  return lowItems().filter(i => !reserved.has(i.id)).map(i => {
+    const qty = addQty(i.max, -i.qty);
+    return {id:i.id, sup:i.sup, qty, cost:lineCost(qty, i.price)};
+  });
 }
-document.addEventListener('click', (e) => {
-  if (e.target.id === 'genPo') {
-    const sug = suggested();
-    if (!sug.length) return toast('Nothing below par — nothing to order');
-    const bySup = {};
-    sug.forEach(s => (bySup[s.sup] = bySup[s.sup] || []).push(s));
-    Object.entries(bySup).forEach(([sup, list]) => {
-      pos.unshift({
-        id: 'PO-' + poCounter++, sup: suppliers[sup], status: 'Draft', when: 'Just now',
-        lines: list.map(s => [s.name, `${s.order} ${s.unit}`, s.cost]),
-        total: +list.reduce((t, s) => t + s.cost, 0).toFixed(2),
-      });
-    });
-    toast(`${Object.keys(bySup).length} draft PO${Object.keys(bySup).length > 1 ? 's' : ''} created — grouped by supplier`);
-    renderAll();
+
+function groupOrders(lines) {
+  const groups = new Map();
+  for (const line of lines) {
+    if (!groups.has(line.sup)) groups.set(line.sup, {sup:line.sup, status:'Suggested', lines:[]});
+    groups.get(line.sup).lines.push(line);
   }
-  const send = e.target.closest('[data-send]');
-  if (send) { pos[+send.dataset.send].status = 'Sent'; toast('PO emailed to supplier (in the full app)'); renderAll(); }
+  return [...groups.values()];
+}
+
+function renderOrder(po) {
+  const {status, id, sup, lines, receipt} = po;
+  const review = status === 'Suggested';
+  const received = status === 'Received';
+  const included = review ? lines.filter(selected) : lines;
+  const amount = fmt$(orderTotal(included));
+  const heading = esc(suppliers[sup]);
+  const key = id || sup;
+  const badge = {Suggested:'neutral',Draft:'warn',Sent:'neutral',Received:'good'}[status];
+  const rows = lines.map(line => {
+    const item = itemById(line.id);
+    const adding = !review || selected(line);
+    const before = line.before ?? item.qty;
+    const after = adding ? addQty(before, line.qty) : before;
+    const name = esc(item.name), unit = esc(item.unit);
+    return `<li class="po-line${adding ? '' : ' omitted'}">
+      ${review ? `<label><input type="checkbox" data-include="${line.id}" aria-label="Include ${name}" ${adding ? 'checked' : ''}>${name}</label>` : `<b>${name}</b>`}
+      <span class="po-count">${received && !receipt ? 'Prior delivery' : `${before} → ${after} ${unit} on hand`}</span>
+      <span class="po-qty">${adding ? `+${line.qty} ${unit}` : 'Skipped'}</span>
+      <span class="po-amount">${adding ? fmt$(line.cost) : '—'}</span>
+    </li>`;
+  }).join('');
+
+  let action;
+  if (review) {
+    action = included.length
+      ? `<button class="btn" data-draft="${sup}">Draft order · ${amount}</button>`
+      : '<button class="btn" disabled>Select an item</button>';
+  } else if (status === 'Draft') {
+    action = `<button class="btn outline" data-discard="${id}">Discard draft</button>
+      <button class="btn" data-send="${id}">Mark as sent</button>`;
+  } else if (status === 'Sent') {
+    action = `<button class="btn" data-receive="${id}">Receive items</button>`;
+  } else if (receipt) {
+    action = '<button class="btn outline" data-jump="inventory">Check inventory</button><button class="btn" data-jump="kitchen">View kitchen &rarr;</button>';
+  }
+
+  let summary = '';
+  if (sup === 'ff' && included.length && (!received || receipt)) {
+    const before = receipt?.before ?? capacity(pizzaRecipe).count;
+    const after = receipt?.after ?? capacity(pizzaRecipe, included).count;
+    summary = `<div class="impact-note"><strong>Margherita pizzas</strong>
+      <span>${before} → ${after} ${received ? 'at receipt' : 'after delivery'}</span></div>`;
+  }
+  const hint = {
+    Suggested:'Uncheck items to compare costs.',
+    Draft:'Marking sent changes only the demo.',
+    Sent:'Receive all items at the original order prices.',
+    Received:'Delivery added to inventory.',
+  }[status];
+
+  return `<article class="card po" id="order-${key}" aria-labelledby="supplier-${key}">
+    <div class="po-head">
+      <h3 id="supplier-${key}" tabindex="-1">${heading}</h3>
+      <span class="badge ${badge}">${included.length ? status : 'Skipped'}</span>
+      ${id ? `<span class="po-ref">${id} · ${po.when}</span>` : ''}
+      <strong class="total">${included.length ? amount : ''}</strong>
+    </div>
+    <ul class="po-lines">${rows}</ul>
+    ${summary}
+    ${action ? `<div class="po-action"><span>${hint}</span>${action}</div>` : ''}
+  </article>`;
+}
+
+function renderPurchasing() {
+  const available = suggested();
+  const chosen = available.filter(selected);
+  const groups = groupOrders(available);
+  const count = groupOrders(chosen).length;
+  const queue = [...groups, ...pos];
+  // Keep the order in reach across each step, including its final receipt.
+  const index = queue.findIndex(po => (po.id || po.sup) === firstOrder);
+  if (index > 0) queue.unshift(queue.splice(index, 1)[0]);
+  $('#poSub').textContent = `${openOrders().length} open · ${available.length} items to review · No supplier is contacted.`;
+  $('#genPo').textContent = count ? `Draft all selected (${count}) · ${fmt$(orderTotal(chosen))}` : 'Draft all selected';
+  $('#genPo').disabled = !count;
+  $('#suggestSub').textContent = available.length
+    ? 'Suggested quantities bring low stock up to target. Only received items count as stock.'
+    : 'No new orders suggested. Items on draft or sent orders stay off the list until receipt.';
+  $('#poList').innerHTML = queue.map(renderOrder).join('');
+}
+
+function focusOrder(key, msg) {
+  firstOrder = key;
+  renderAll();
+  const article = $('#order-' + key) || $('#poList .po');
+  article.querySelector('h3').focus({preventScroll:true});
+  article.scrollIntoView({block:'nearest'});
+  toast(msg);
+}
+
+function createDrafts(supplier) {
+  const groups = groupOrders(suggested().filter(line =>
+    selected(line) && (!supplier || line.sup === supplier)));
+  if (!groups.length) return;
+  const drafts = groups.map(({sup, lines}) => ({
+    id:'PO-' + poCounter++, sup, status:'Draft', when:'This session', lines,
+  }));
+  pos.unshift(...drafts);
+  focusOrder(drafts[0].id, drafts.length === 1 ? `${drafts[0].id} drafted` : `${drafts.length} supplier drafts created`);
+}
+
+$('#genPo').addEventListener('click', () => createDrafts());
+$('#poList').addEventListener('change', e => {
+  const box = e.target.closest('[data-include]');
+  if (!box) return;
+  const id = +box.dataset.include;
+  if (box.checked) omitted.delete(id);
+  else omitted.add(id);
+  renderPurchasing();
+  const current = $(`[data-include="${id}"]`);
+  current.focus({preventScroll:true});
+  const article = current.closest('.po');
+  const total = article.querySelector('.total').textContent;
+  const impact = article.querySelector('.impact-note span')?.textContent;
+  $('#selectionStatus').textContent = total
+    ? `Order total ${total}${impact ? ' · Margherita pizzas ' + impact : ''}`
+    : 'No items selected for this supplier.';
 });
 
+$('#poList').addEventListener('click', e => {
+  const button = e.target.closest('button');
+  if (!button) return;
+  const {draft, discard, send, receive} = button.dataset;
+  if (draft) return createDrafts(draft);
+  const po = pos.find(p => p.id === (discard || send || receive));
+  if (!po) return;
+  if (discard && po.status === 'Draft') {
+    pos.splice(pos.indexOf(po), 1);
+    focusOrder(po.sup, `${po.id} discarded · counts unchanged`);
+  } else if (send && po.status === 'Draft') {
+    po.status = 'Sent';
+    focusOrder(po.id, `${po.id} marked sent · simulation only`);
+  } else if (receive && po.status === 'Sent') {
+    // Receive exactly once against current counts. Keep the receipt stable
+    // even when a later inventory adjustment changes the live prep sheet.
+    const before = capacity(pizzaRecipe).count;
+    for (const line of po.lines) {
+      const item = itemById(line.id);
+      line.before = item.qty;
+      changeCount(item, line.qty);
+    }
+    po.status = 'Received';
+    po.when = 'This session';
+    po.receipt = {before, after:capacity(pizzaRecipe).count};
+    focusOrder(po.id, `${po.id} received · stock updated`);
+  }
+});
 /* ================= recipes ================= */
+// Portions may cost a fraction of a cent. Sum in ten-thousandths before rounding the plate.
+function plateCost(recipe) {
+  return recipe.ings.reduce((sum, [id, q]) => sum + hundredths(itemById(id).price) * hundredths(q), 0) / 10000;
+}
+const marginPct = recipe => (1 - plateCost(recipe) / recipe.price) * 100;
+
 function renderRecipes() {
   $('#recipeGrid').innerHTML = recipes.map(r => {
-    const cost = r.ings.reduce((s, [id, q]) => s + items.find(i => i.id === id).price * q, 0);
-    const margin = (r.price - cost) / r.price * 100;
-    const servings = Math.min(...r.ings.map(([id, q]) => Math.floor(items.find(i => i.id === id).qty / q)));
+    const cost = plateCost(r);
+    const margin = marginPct(r);
+    const servings = capacity(r).count;
     const lowM = margin < 65;
     return `<div class="card">
       <div class="r-head"><b>${esc(r.name)}</b><span class="price">$${r.price}</span></div>
@@ -884,91 +1287,151 @@ function renderRecipes() {
       <div class="margin-bar"><i class="${lowM ? 'low' : ''}" style="width:${margin.toFixed(0)}%"></i></div>
       <div style="display:flex; justify-content:space-between; font-size:12.5px">
         <span style="color:${lowM ? 'var(--warn)' : 'var(--brand-ink)'}; font-weight:600">${margin.toFixed(0)}% margin${lowM ? ' · below 65% target' : ''}</span>
-        <span class="badge ${servings === 0 ? 'crit' : servings < 15 ? 'warn' : 'good'}">${servings === 0 ? '86’D' : servings + ' servings left'}</span>
+        <span class="badge ${servings === 0 ? 'crit' : servings <= 15 ? 'warn' : 'good'}">${servings === 0 ? '86’D' : servings + ' serving' + (servings === 1 ? '' : 's') + ' left'}</span>
       </div>
       <hr style="border:none; border-top:1px solid var(--grid); margin:10px 0">
-      ${r.ings.map(([id, q]) => { const it = items.find(i => i.id === id);
-        return `<div class="ing"><span>${esc(it.name)} · ${q} ${esc(it.unit)}</span><span class="c">${fmt$(it.price * q)}</span></div>`; }).join('')}
+      ${r.ings.map(([id, q]) => { const it = itemById(id);
+        return `<div class="ing"><span>${esc(it.name)} · ${q} ${esc(it.unit)}</span><span class="c">${portionCost(it.price * q)}</span></div>`; }).join('')}
     </div>`;
   }).join('');
 }
 
 /* ================= insights ================= */
+const salmon = recipes.find(r => r.name === 'Pan-Seared Salmon');
+const steak = recipes.find(r => r.name === 'Steak Frites');
+const newSteak = {...steak, price:38, ings:steak.ings.map(([id, q]) => [id, id === 11 ? .75 : q])};
+
+// A special is an offer, not an inventory reservation. Limit the 16-plate run
+// to whole servings from the dated lot and what the other ingredients allow.
+function salmonPlan() {
+  const lot = itemById(7);
+  const {count, item, rows} = capacity(salmon);
+  const portion = hundredths(rows.find(row => row.item === lot).portion);
+  const dated = Math.floor(hundredths(lot.useFirst) / portion);
+  const plates = Math.min(16, dated, count);
+  if (!plates) return {
+    unavailable:true, impact:'Unavailable',
+    body:dated ? `Too little ${item.name} for one serving. Check Inventory before posting.`
+      : 'Less than a full portion remains in the original lot. New deliveries have no expiry date in this sample.'
+  };
+  return {
+    impact:`Up to ${plates} serving${plates === 1 ? '' : 's'} · ${plates * portion / 100} lb of salmon`,
+    body:`Kitchen caps this special at 16 plates and lowers the count as ingredients run out. Only salmon due within ${lot.exp} days qualifies.`
+  };
+}
+
+const special = {fx:'salmon', tone:'crit', icon:'⏱', title:'Pan-Seared Salmon special',
+  details:salmonPlan, apply:() => 'Special posted to Kitchen'};
+const insights = [
+  {fx:'romaine', tone:'', icon:'📉', title:'Wait to reorder romaine', impact:'Par 6 → 5 heads',
+    body:'Suggest a refill at 5 heads or fewer. The target stays at 24, so a count of 4 still calls for 20 heads.',
+    apply() { itemById(2).par = 5; return 'Romaine reorder point set to 5 heads'; }},
+  special,
+  {fx:'chicken', tone:'warn', icon:'💲', title:'Switch chicken suppliers', impact:'$0.23 less per lb',
+    body:'Compare Valley Meats at $3.85/lb with Ocean Catch at $3.62/lb. The new price changes plate costs and future drafts. Existing orders keep their prices.',
+    apply() { Object.assign(itemById(9), {price:3.62, sup:'oc'}); return 'Chicken switched to Ocean Catch at $3.62/lb'; }},
+  {fx:'steak', tone:'warn', icon:'🍽', title:'Steak Frites margin',
+    details:() => ({
+      impact:`${marginPct(steak).toFixed(0)}% → ${marginPct(newSteak).toFixed(0)}%`,
+      body:`Change the cut from 16 to 12 oz and the menu price from ${fmt$(steak.price)} to ${fmt$(newSteak.price)}. Plate cost goes from ${fmt$(plateCost(steak))} to ${fmt$(plateCost(newSteak))}.`
+    }),
+    apply() { recipes[recipes.indexOf(steak)] = newSteak; return 'Steak Frites updated to a 12 oz cut at $38'; }},
+  {fx:'butter', tone:'', icon:'📦', title:'Wait to reorder butter', impact:'Par 8 → 5 lb',
+    body:'Try a smaller buffer. At 6 lb the reminder clears. At 5 lb the next suggestion brings stock back to 24 lb.',
+    apply() { itemById(16).par = 5; return 'Butter reorder point set to 5 lb'; }}
+];
+
 function renderInsights() {
-  const open = insights.filter(i => !i.done).length;
-  $('#insightSub').textContent = `${open} active insights · generated from your sales pace, prices, and expiry dates`;
-  $('#insightList').innerHTML = insights.map((ins, i) => `
+  $('#insightList').innerHTML = insights.map((ins, i) => {
+    const {impact, body, unavailable} = ins.details ? ins.details() : ins;
+    return `
     <div class="insight ${ins.tone} ${ins.done ? 'done' : ''}">
-      <h4>${ins.icon} ${esc(ins.title)} · <span class="impact">${esc(ins.impact)}</span></h4>
-      <p>${esc(ins.body)}</p>
-      ${ins.done ? '<span class="badge good">✓ Applied</span>' : `
-        <button class="btn small" data-apply="${i}">Apply</button>
+      <h4>${ins.icon} ${esc(ins.title)} · <span class="impact">${esc(impact)}</span></h4>
+      <p>${esc(body)}</p>
+      ${ins.done ? (unavailable ? '<span class="badge warn">Paused</span>' : '<span class="badge good">✓ Applied</span>') : `
+        <button class="btn small" data-apply="${i}" ${unavailable ? 'disabled' : ''}>Apply</button>
         <button class="btn small outline" data-dismiss="${i}">Dismiss</button>`}
-    </div>`).join('');
+    </div>`;
+  }).join('') || '<div class="card">All suggestions dismissed. Reset to try them again.</div>';
 }
 document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-apply]'), d = e.target.closest('[data-dismiss]');
   if (a) {
     const ins = insights[+a.dataset.apply];
+    if (!ins || ins.done || ins.details?.().unavailable) return;
     ins.done = true;
-    const msg = INSIGHT_FX[ins.fx] ? INSIGHT_FX[ins.fx]() : 'Applied';
-    toast(msg); renderAll();
+    toast(ins.apply()); renderAll();
   }
   if (d) { insights.splice(+d.dataset.dismiss, 1); toast('Dismissed'); renderAll(); }
 });
 
 /* ================= kitchen ================= */
-function renderKitchen() {
+function updateClock() {
   const now = new Date();
   $('#kClock').textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
   $('#kDate').textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+}
+function renderKitchen() {
+  updateClock();
   $('#kUseFirst').innerHTML = expItems()
     .sort((a, b) => a.exp - b.exp)
     .map(i => `<div class="k-item ${i.exp <= 1 ? 'k-crit' : 'k-warn'}"><span>${esc(i.name)}</span>
-      <span class="k-meta">${i.qty} ${esc(i.unit)} · ${i.exp <= 0 ? 'TODAY' : i.exp + 'd'}</span></div>`).join('')
-    || '<div class="k-note">Nothing at risk 🎉</div>';
+      <span class="k-meta">${i.useFirst} ${esc(i.unit)} · ${i.exp <= 0 ? 'TODAY' : i.exp + 'd'}</span></div>`).join('')
+    || '<div class="k-note">No dated lots due within 3 days.</div>';
   $('#kLow').innerHTML = lowItems()
     .map(i => `<div class="k-item k-warn"><span>${esc(i.name)}</span>
-      <span class="k-meta">${+i.qty.toFixed(1)} ${esc(i.unit)} left</span></div>`).join('')
-    || '<div class="k-note">Fully stocked 🎉</div>';
+      <span class="k-meta">${i.qty} ${esc(i.unit)} left</span></div>`).join('')
+    || '<div class="k-note">All items above par.</div>';
   const atRisk = recipes.map(r => ({
     name: r.name,
-    servings: Math.min(...r.ings.map(([id, q]) => Math.floor(items.find(i => i.id === id).qty / q))),
+    servings: capacity(r).count,
   })).filter(r => r.servings <= 15).sort((a, b) => a.servings - b.servings);
   $('#k86').innerHTML = atRisk.map(r =>
     `<div class="k-item ${r.servings <= 5 ? 'k-crit' : 'k-warn'}"><span>${esc(r.name)}</span>
-      <span class="k-meta">${r.servings === 0 ? '86’D NOW' : '~' + r.servings + ' servings left'}</span></div>`).join('')
-    || '<div class="k-note">Every dish covered for tonight 🎉</div>';
+      <span class="k-meta">${r.servings === 0 ? '86’D NOW' : r.servings + ' serving' + (r.servings === 1 ? '' : 's') + ' left'}</span></div>`).join('')
+    || '<div class="k-note">Each dish has at least 16 servings on its own.</div>';
+  const pizza = capacity(pizzaRecipe);
+  $('#kPizza').innerHTML = `<div>
+    <h3>Margherita pizza</h3>
+    <strong>${pizza.count} available</strong>
+    <span>First to run out · ${esc(limits(pizza).join(', '))}</span>
+  </div><button class="btn small" data-jump="dashboard">See prep sheet</button>`;
   const sp = $('#kSpecial');
-  sp.style.display = kitchenSpecial ? '' : 'none';
-  sp.textContent = kitchenSpecial || '';
+  const plan = special.done && salmonPlan();
+  sp.textContent = plan && !plan.unavailable ? `${special.title} · ${plan.impact}` : '';
+  sp.style.display = sp.textContent ? '' : 'none';
 }
-setInterval(() => { if (activeTab === 'kitchen') renderKitchen(); }, 30000);
+setInterval(() => { if (activeTab === 'kitchen') updateClock(); }, 30000);
 
 /* ================= roi ================= */
 function renderRoi() {
-  const spend = Math.max(0, +$('#roiSpend').value || 0);
+  const spend = $('#roiSpend').valueAsNumber;
   const waste = +$('#roiWaste').value;
   const hrs = +$('#roiHrs').value;
-  const wage = Math.max(0, +$('#roiWage').value || 0);
+  const wage = $('#roiWage').valueAsNumber;
   $('#roiWasteOut').textContent = waste + '%';
   $('#roiHrsOut').textContent = hrs + ' hrs';
   const wasted = spend * waste / 100;
   const recovered = wasted * 0.25;
   const laborNow = hrs * wage * 52 / 12;
   const laborSaved = laborNow / 2;
-  const monthly = recovered + laborSaved;
-  const annual = monthly * 12;
-  const paybackDays = annual > 948 ? Math.max(1, Math.ceil(948 / (annual / 365))) : null;
+  const annual = recovered * 12 + hrs * wage * 52 / 2;
+  if (!$('#roiSpend').validity.valid || !$('#roiWage').validity.valid || !Number.isSafeInteger(hundredths(annual))) {
+    $('#roiRows').textContent = 'Enter a valid purchase amount and hourly cost in dollars and cents, starting at zero.';
+    $('#roiTotal').textContent = '—';
+    $('#roiPayback').textContent = '—';
+    return;
+  }
+  const paybackDays = annual >= 948 ? Math.ceil(948 * 365 / annual) : null;
   $('#roiRows').innerHTML = `
-    <div class="roi-row"><span>Food currently wasted / month</span><span class="v" style="color:var(--crit)">${fmt$(Math.round(wasted))}</span></div>
-    <div class="roi-row"><span>Recovered with OnPar (25% of waste)</span><span class="v">${fmt$(Math.round(recovered))} / mo</span></div>
-    <div class="roi-row"><span>Counting &amp; ordering labor today</span><span class="v">${fmt$(Math.round(laborNow))} / mo</span></div>
-    <div class="roi-row"><span>Labor saved (counts in half the time)</span><span class="v">${fmt$(Math.round(laborSaved))} / mo</span></div>`;
-  $('#roiTotal').textContent = fmt$(Math.round(annual));
+    <div class="roi-row"><span>Food waste at your rate</span><span class="v" style="color:var(--crit)">${fmt$(wasted)} / mo</span></div>
+    <div class="roi-row"><span>Assumed recovery (25% of waste)</span><span class="v">${fmt$(recovered)} / mo</span></div>
+    <div class="roi-row"><span>Counting &amp; ordering labor</span><span class="v">${fmt$(laborNow)} / mo</span></div>
+    <div class="roi-row"><span>Value of time saved (50% fewer hours)</span><span class="v">${fmt$(laborSaved)} / mo</span></div>`;
+  $('#roiTotal').textContent = fmt$(annual);
   $('#roiPayback').textContent = paybackDays
-    ? `pays for itself in ~${paybackDays} day${paybackDays === 1 ? '' : 's'} · ${Math.round(annual / 948)}× return`
-    : 'adjust the numbers above';
+    ? `~${paybackDays} days of modeled benefits`
+    : 'Annual benefit below plan cost';
 }
 ['roiSpend', 'roiWaste', 'roiHrs', 'roiWage'].forEach(id => {
   document.addEventListener('input', (e) => { if (e.target.id === id) renderRoi(); });
@@ -976,8 +1439,16 @@ function renderRoi() {
 
 /* ================= shell ================= */
 function renderAll() {
+  // A broken sample reference must never leave an old prep forecast on screen.
+  if (recipes.some(r => r.ings.some(([id]) => !itemById(id))) ||
+      pos.some(po => po.lines.some(line => !itemById(line.id)))) {
+    activeTab = 'dashboard';
+    renderTabs();
+    tabs.hidden = true;
+    $('#view-dashboard').innerHTML = '<h2>Incomplete sample inventory</h2><p>A recipe or order refers to a missing item. Reset to reload the sample.</p>';
+    return;
+  }
   renderTabs();
-  TABS.forEach(([id]) => { $('#view-' + id).hidden = id !== activeTab; });
   renderDashboard(); renderInventory(); renderWaste();
   renderPurchasing(); renderRecipes(); renderInsights(); renderRoi(); renderKitchen();
 }
@@ -985,7 +1456,7 @@ $('#resetBtn').addEventListener('click', () => location.reload());
 $('#pitchBtn').addEventListener('click', () => {
   const on = document.body.classList.toggle('pitch');
   $('#pitchBtn').setAttribute('aria-pressed', on);
-  toast(on ? 'Pitch notes on — amber boxes are for the presenter' : 'Pitch notes hidden');
+  toast(on ? 'Guide on · open a view for tips' : 'Guide hidden');
 });
 $('#themeBtn').addEventListener('click', () => {
   const r = document.documentElement;
